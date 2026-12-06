@@ -8,7 +8,9 @@ Intended to make some features (some already suggested including):
 	- [x] Remove sattelites, gas & mining mission
 	- [x] Remove microwave generator & terraforming
 	- [ ] Remove monopropelent rocket (keep bipropelent and nuclear)
-	- [ ] Remove singleblock solar panel (if re-added will not be affected by allowFE)
+	- [x] Remove singleblock solar panel (if re-added will not be affected by allowFE)
+	- Some other cleanups
+- Some recipe changes
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
 - [ ] Add multiblocks on space stations to replace sattelites

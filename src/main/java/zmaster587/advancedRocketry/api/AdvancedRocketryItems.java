@@ -18,7 +18,6 @@ public class AdvancedRocketryItems {
 	public static Item itemWafer;
 	public static Item itemCircuitPlate;
 	public static Item itemIC;
-	public static Item itemSatellitePowerSource;
 	public static Item itemSatellitePrimaryFunction;
 	public static Item itemOreScanner;
 	public static Item itemQuartzCrucible;
