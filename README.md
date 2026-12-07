@@ -1,4 +1,4 @@
-# AdvancedRocketry: Space Station Maximalist
+# Super Advanced Rocketry
 
 **Fork of original https://github.com/Advanced-Rocketry/AdvancedRocketry**
 
