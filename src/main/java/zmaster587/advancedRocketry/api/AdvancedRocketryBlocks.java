@@ -65,7 +65,6 @@ public class AdvancedRocketryBlocks {
 	public static Block blockGravityController;
 	public static Block blockFluidPipe;
 	public static Block blockDataPipe;
-	public static Block blockSolarPanel;
 	public static Block blockSuitWorkStation;
 	public static Block blockLoader;
 	public static Block blockBiomeScanner;
