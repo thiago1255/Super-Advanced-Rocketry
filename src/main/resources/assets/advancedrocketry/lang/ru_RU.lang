@@ -53,7 +53,6 @@ tile.chemreactor.name=Химический реактор
 tile.scrubber.name=Поглотитель углекислого газа
 tile.oxygenVent.name=Кислородный клапан
 tile.liquidHatch.name=Жидкостный люк
-tile.rocketFuelBlock.name=Ракетное топливо
 tile.hydrogenFluidBlock.name=Водород
 tile.oxygenFluidBlock.name=Кислород
 tile.nitrogenFluidBlock.name=Азот
@@ -179,7 +178,6 @@ data.mass.name=Масса
 fluid.oxygen=Кислород
 fluid.hydrogen=Водород
 fluid.nitrogen=Азот
-fluid.rocketFuel=Ракетное топливо
 
 mission.asteroidmining.name=Добыча на астероиде
 mission.gascollection.name=Добыча газа

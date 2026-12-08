@@ -50,7 +50,6 @@ tile.chemreactor.name=化学反应器
 tile.scrubber.name=二氧化碳净化器
 tile.oxygenVent.name=氧气排放口
 tile.liquidHatch.name=液体口
-tile.rocketFuelBlock.name=火箭燃料
 tile.hydrogenFluidBlock.name=氢气
 tile.oxygenFluidBlock.name=氧气
 tile.nitrogenFluidBlock.name=氮气
@@ -168,7 +167,6 @@ data.mass.name=质量
 fluid.oxygen=氧气
 fluid.hydrogen=氢气
 fluid.nitrogen=氮气
-fluid.rocketFuel=火箭燃料
 
 mission.asteroidmining.name=小行星采矿
 mission.gascollection.name=气体收集

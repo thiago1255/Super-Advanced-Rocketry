@@ -45,7 +45,6 @@ tile.chemreactor.name=Хімічний реактор
 tile.scrubber.name=Поглинач вуглекислого газу
 tile.oxygenVent.name=Кисневий клапан
 tile.liquidHatch.name=Рідинний клапан
-tile.rocketFuelBlock.name=Ракетне паливо
 tile.hydrogenFluidBlock.name=Водень
 tile.oxygenFluidBlock.name=Кисень
 tile.oxygenCharger.name=Кисневий наповнювач
@@ -141,7 +140,6 @@ data.mass.name=Маса
 
 fluid.oxygen=Кисень
 fluid.hydrogen=Водень
-fluid.rocketFuel=Ракетне паливо
 
 mission.asteroidmining.name=Вивчення астероїдів
 

@@ -66,7 +66,6 @@ tile.chemreactor.name=Chemical Reactor
 tile.scrubber.name=CO2 Scrubber
 tile.oxygenVent.name=Oxygen Vent
 tile.liquidHatch.name=Fluid Hatch
-tile.rocketFuelBlock.name=Rocket Fuel
 tile.hydrogenFluidBlock.name=Hydrogen
 tile.oxygenFluidBlock.name=Oxygen
 tile.nitrogenFluidBlock.name=Nitrogen
@@ -197,7 +196,6 @@ data.mass.name=Mass
 fluid.oxygen=Oxygen
 fluid.hydrogen=Hydrogen
 fluid.nitrogen=Nitrogen
-fluid.rocketFuel=Rocket Fuel
 fluid.enrichedLava=Enriched Lava
 
 mission.asteroidmining.name=Asteroid Mining

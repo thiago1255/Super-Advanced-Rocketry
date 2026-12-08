@@ -68,7 +68,6 @@ tile.chemreactor.name=Kemiallinen reaktori
 tile.scrubber.name=CO2 Imuri
 tile.oxygenVent.name=Happiaukko
 tile.liquidHatch.name=Nesteluukku
-tile.rocketFuelBlock.name=Rakettipolttoaine
 tile.hydrogenFluidBlock.name=Vety
 tile.oxygenFluidBlock.name=Happi
 tile.nitrogenFluidBlock.name=Typpi
@@ -198,7 +197,6 @@ data.mass.name=Massa
 fluid.oxygenHappi
 fluid.hydrogen=Vety
 fluid.nitrogen=Typpi
-fluid.rocketFuel=Rakettipolttoaine
 fluid.enrichedLava=Rikastettu Laava
 
 mission.asteroidmining.name=Asteroidin Louhinta

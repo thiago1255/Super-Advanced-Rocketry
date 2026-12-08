@@ -11,12 +11,6 @@
 			}
                     }
 		],
-		"rocketfuel": [{
-			"custom": {
-				"fluid": "rocketfuel"
-			}
-                    }
-		],
 		"oxygen": [{
 			"custom": {
 				"fluid": "oxygen"
