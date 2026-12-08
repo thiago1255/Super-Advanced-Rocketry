@@ -22,9 +22,7 @@ public class AdvancedRocketryBlocks {
 	public static Block blockStructureTower;
 	public static Block blockRocketBuilder;
 	public static Block blockGenericSeat;
-	public static Block blockEngine;
 	public static Block blockBipropellantEngine;
-	public static Block blockFuelTank;
 	public static Block blockBipropellantFuelTank;
 	public static Block blockOxidizerFuelTank;
 	public static Block blockFuelingStation;
@@ -75,7 +73,6 @@ public class AdvancedRocketryBlocks {
 	public static Block blockDockingPort;
 	public static Block blockAltitudeController;
 	public static Block blockRailgun;
-	public static Block blockAdvEngine;
 	public static Block blockAdvBipropellantEngine;
 	public static Block blockPlanetHoloSelector;
 	public static Block blockLens;

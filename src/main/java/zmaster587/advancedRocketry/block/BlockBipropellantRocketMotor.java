@@ -33,9 +33,9 @@ public class BlockBipropellantRocketMotor extends BlockFullyRotatable implements
 	public int getFuelConsumptionRate(World world, int x, int y, int z) {
 		return 1;
 	}
+
 	@Override
 	public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, @Nonnull ItemStack stack) {
-		
 		world.setBlockState(pos, state.withProperty(FACING, EnumFacing.DOWN));
 	}
 }

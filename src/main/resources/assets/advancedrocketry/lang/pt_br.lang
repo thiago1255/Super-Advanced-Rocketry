@@ -27,8 +27,6 @@ tile.loader.4.name=Rocket Fluid Unloader
 tile.loader.5.name=Rocket Fluid Loader
 tile.observatory.name=Observatório
 tile.satelliteBuilder.name=Construtor de satélite
-tile.rocket.name=Liquid Fueled Engine
-tile.fuelTank.name=Tanque de combustível líquido
 tile.monitoringstation.name=Rocket Monitoring Station
 tile.satelliteMonitor.name=Monitor do satélite
 tile.lightwoodsapling.name=Lightwood Sapling
@@ -89,7 +87,6 @@ tile.stationMarker.name=Station Docking Port
 tile.qcrucible.name=Quartz Crucible
 tile.altitudeController.name=Altitude Controller
 tile.railgun.name=Railgun
-tile.advRocket.name=Advanced Rocket Engine
 
 tile.Dilithium.name=Dilithium Ore
 

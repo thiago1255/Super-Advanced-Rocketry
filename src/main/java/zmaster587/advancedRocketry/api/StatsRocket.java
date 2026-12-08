@@ -26,7 +26,6 @@ public class StatsRocket {
 	public int orbitHeight;
 	public float injectionBurnLenghtMult;
 
-	private int fuelMonopropellant;
 	private int fuelNuclearWorkingFluid;
 	private int fuelBipropellant;
 	private int fuelOxidizer;
@@ -34,7 +33,6 @@ public class StatsRocket {
 	private int fuelWarp;
 	private int fuelImpulse;
 
-	private int fuelCapacityMonopropellant;
 	private int fuelCapacityBipropellant;
 	private int fuelCapacityOxidizer;
 
@@ -43,7 +41,6 @@ public class StatsRocket {
 	private int fuelCapacityWarp;
 	private int fuelCapacityImpulse;
 
-	private int fuelRateMonopropellant;
 	private int fuelRateBipropellant;
 	private int fuelRateOxidizer;
 	private int fuelRateNuclearWorkingFluid;
@@ -51,7 +48,6 @@ public class StatsRocket {
 	private int fuelRateWarp;
 	private int fuelRateImpulse;
 
-	private int fuelBaseRateMonopropellant;
 	private int fuelBaseRateBipropellant;
 	private int fuelBaseRateOxidizer;
 	private int fuelBaseRateNuclearWorkingFluid;
@@ -75,10 +71,8 @@ public class StatsRocket {
 		fuelFluid = "null";
 		oxidizerFluid = "null";
 		workingFluid = "null";
-		fuelMonopropellant = 0;
 		fuelBipropellant = 0;
 		fuelOxidizer = 0;
-		fuelRateMonopropellant = 0;
 		fuelRateBipropellant = 0;
 		fuelRateOxidizer = 0;
 		orbitHeight = ARConfiguration.getCurrentConfig().orbit;
@@ -197,8 +191,6 @@ public class StatsRocket {
                     return fuelImpulse;
                 case ION:
                     return fuelIon;
-                case LIQUID_MONOPROPELLANT:
-                    return fuelMonopropellant;
                 case LIQUID_BIPROPELLANT:
                     return fuelBipropellant;
                 case LIQUID_OXIDIZER:
@@ -225,8 +217,6 @@ public class StatsRocket {
                     return fuelCapacityImpulse;
                 case ION:
                     return fuelCapacityIon;
-                case LIQUID_MONOPROPELLANT:
-                    return fuelCapacityMonopropellant;
                 case LIQUID_BIPROPELLANT:
                     return fuelCapacityBipropellant;
                 case LIQUID_OXIDIZER:
@@ -254,8 +244,6 @@ public class StatsRocket {
                 return fuelRateImpulse;
             case ION:
                 return fuelRateIon;
-            case LIQUID_MONOPROPELLANT:
-                return fuelRateMonopropellant;
             case LIQUID_BIPROPELLANT:
                 return fuelRateBipropellant;
             case LIQUID_OXIDIZER:
@@ -283,8 +271,6 @@ public class StatsRocket {
 				return fuelBaseRateImpulse;
 			case ION:
 				return fuelBaseRateIon;
-			case LIQUID_MONOPROPELLANT:
-				return fuelBaseRateMonopropellant;
 			case LIQUID_BIPROPELLANT:
 				return fuelBaseRateBipropellant;
 			case LIQUID_OXIDIZER:
@@ -310,9 +296,6 @@ public class StatsRocket {
                 break;
             case ION:
                 fuelIon = amt;
-                break;
-            case LIQUID_MONOPROPELLANT:
-                fuelMonopropellant = amt;
                 break;
             case LIQUID_BIPROPELLANT:
                 fuelBipropellant = amt;
@@ -341,9 +324,6 @@ public class StatsRocket {
 		case ION:
 			fuelRateIon = rate;
 			break;
-		case LIQUID_MONOPROPELLANT:
-			fuelRateMonopropellant = rate;
-			break;
 		case LIQUID_BIPROPELLANT:
 			fuelRateBipropellant = rate;
 			break;
@@ -371,9 +351,6 @@ public class StatsRocket {
 			case ION:
 				fuelBaseRateIon = rate;
 				break;
-			case LIQUID_MONOPROPELLANT:
-				fuelBaseRateMonopropellant = rate;
-				break;
 			case LIQUID_BIPROPELLANT:
 				fuelBaseRateBipropellant = rate;
 				break;
@@ -400,9 +377,6 @@ public class StatsRocket {
 			break;
 		case ION:
 			fuelCapacityIon = amt;
-			break;
-		case LIQUID_MONOPROPELLANT:
-			fuelCapacityMonopropellant = amt;
 			break;
 		case LIQUID_BIPROPELLANT:
 			fuelCapacityBipropellant = amt;
@@ -439,11 +413,6 @@ public class StatsRocket {
 			int amountToAddIon = Math.min(amt, maxAddIon);
 			fuelIon += amountToAddIon;
 			return amountToAddIon;
-		case LIQUID_MONOPROPELLANT:
-			int maxAddMonopropellant = fuelCapacityMonopropellant - fuelMonopropellant;
-			int amountToAddMonopropellant = Math.min(amt, maxAddMonopropellant);
-			fuelMonopropellant += amountToAddMonopropellant;
-			return amountToAddMonopropellant;
 		case LIQUID_BIPROPELLANT:
 			int maxAddBipropellant = fuelCapacityBipropellant - fuelBipropellant;
 			int amountToAddBipropellant = Math.min(amt, maxAddBipropellant);
@@ -485,7 +454,6 @@ public class StatsRocket {
 			setFuelCapacity(type, 0);
 		}
 
-		fuelMonopropellant = 0;
 		fuelBipropellant = 0;
 		fuelOxidizer = 0;
 		pilotSeatPos.x = INVALID_SEAT;
@@ -532,7 +500,6 @@ public class StatsRocket {
 		stats.setString("oxidizerFluid", this.oxidizerFluid);
 		stats.setString("workingFluid", this.workingFluid);
 
-		stats.setInteger("fuelMonopropellant", this.fuelMonopropellant);
 		stats.setInteger("fuelBipropellant", this.fuelBipropellant);
 		stats.setInteger("fuelOxidizer", this.fuelOxidizer);
 		stats.setInteger("fuelImpulse", this.fuelImpulse);
@@ -540,7 +507,6 @@ public class StatsRocket {
 		stats.setInteger("fuelNuclearWorkingFluid", this.fuelNuclearWorkingFluid);
 		stats.setInteger("fuelWarp", this.fuelWarp);
 
-		stats.setInteger("fuelCapacityMonopropellant", this.fuelCapacityMonopropellant);
 		stats.setInteger("fuelCapacityBipropellant", this.fuelCapacityBipropellant);
 		stats.setInteger("fuelCapacityOxidizer", this.fuelCapacityOxidizer);
 		stats.setInteger("fuelCapacityImpulse", this.fuelCapacityImpulse);
@@ -548,7 +514,6 @@ public class StatsRocket {
 		stats.setInteger("fuelCapacityNuclearWorkingFluid", this.fuelCapacityNuclearWorkingFluid);
 		stats.setInteger("fuelCapacityWarp", this.fuelCapacityWarp);
 
-		stats.setInteger("fuelRateMonopropellant", this.fuelRateMonopropellant);
 		stats.setInteger("fuelRateBipropellant", this.fuelRateBipropellant);
 		stats.setInteger("fuelRateOxidizer", this.fuelRateOxidizer);
 		stats.setInteger("fuelRateImpulse", this.fuelRateImpulse);
@@ -556,7 +521,6 @@ public class StatsRocket {
 		stats.setInteger("fuelRateNuclearWorkingFluid", this.fuelRateNuclearWorkingFluid);
 		stats.setInteger("fuelRateWarp", this.fuelRateWarp);
 
-		stats.setFloat("fuelBaseRateMonopropellant", this.fuelBaseRateMonopropellant);
 		stats.setFloat("fuelBaseRateBipropellant", this.fuelBaseRateBipropellant);
 		stats.setFloat("fuelBaseRateOxidizer", this.fuelBaseRateOxidizer);
 		stats.setFloat("fuelBaseRateImpulse", this.fuelBaseRateImpulse);
@@ -618,7 +582,6 @@ public class StatsRocket {
 			this.oxidizerFluid = stats.getString("oxidizerFluid");
 			this.workingFluid = stats.getString("workingFluid");
 
-			this.fuelMonopropellant = stats.getInteger("fuelMonopropellant");
 			this.fuelBipropellant = stats.getInteger("fuelBipropellant");
 			this.fuelOxidizer = stats.getInteger("fuelOxidizer");
 			this.fuelImpulse = stats.getInteger("fuelImpulse");
@@ -626,7 +589,6 @@ public class StatsRocket {
 			this.fuelNuclearWorkingFluid = stats.getInteger("fuelNuclearWorkingFluid");
 			this.fuelWarp = stats.getInteger("fuelWarp");
 
-			this.fuelCapacityMonopropellant = stats.getInteger("fuelCapacityMonopropellant");
 			this.fuelCapacityBipropellant = stats.getInteger("fuelCapacityBipropellant");
 			this.fuelCapacityOxidizer = stats.getInteger("fuelCapacityOxidizer");
 			this.fuelCapacityImpulse = stats.getInteger("fuelCapacityImpulse");
@@ -634,7 +596,6 @@ public class StatsRocket {
 			this.fuelCapacityNuclearWorkingFluid = stats.getInteger("fuelCapacityNuclearWorkingFluid");
 			this.fuelCapacityWarp = stats.getInteger("fuelCapacityWarp");
 
-			this.fuelRateMonopropellant = stats.getInteger("fuelRateMonopropellant");
 			this.fuelRateBipropellant = stats.getInteger("fuelRateBipropellant");
 			this.fuelRateOxidizer = stats.getInteger("fuelRateOxidizer");
 			this.fuelRateImpulse = stats.getInteger("fuelRateImpulse");
@@ -642,7 +603,6 @@ public class StatsRocket {
 			this.fuelRateNuclearWorkingFluid = stats.getInteger("fuelRateNuclearWorkingFluid");
 			this.fuelRateWarp = stats.getInteger("fuelRateWarp");
 
-			this.fuelBaseRateMonopropellant = stats.getInteger("fuelBaseRateMonopropellant");
 			this.fuelBaseRateBipropellant = stats.getInteger("fuelBaseRateBipropellant");
 			this.fuelBaseRateOxidizer = stats.getInteger("fuelBaseRateOxidizer");
 			this.fuelBaseRateImpulse = stats.getInteger("fuelBaseRateImpulse");

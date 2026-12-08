@@ -102,7 +102,7 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 		OUTPUTBLOCKED(LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.outputblocked")),
 		INVALIDBLOCK(LibVulpes.proxy.getLocalizedString("msg.rocketbuild.invalidblock")),
 		COMBINEDTHRUST(LibVulpes.proxy.getLocalizedString("msg.rocketbuild.combinedthrust"));
-		
+
 		String code;
 		ErrorCodes(String code) {
 			this.code = code;
@@ -237,15 +237,12 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 
 	public void scanRocket(World world, BlockPos pos2, AxisAlignedBB bb) {
 
-		int thrustMonopropellant = 0;
 		int thrustBipropellant = 0;
 		int thrustNuclearNozzleLimit = 0;
 		int thrustNuclearReactorLimit = 0;
 		int thrustNuclearTotalLimit = 0;
-		int monopropellantfuelUse = 0;
 		int bipropellantfuelUse = 0;
 		int nuclearWorkingFluidUseMax = 0;
-		int fuelCapacityMonopropellant = 0;
 		int fuelCapacityBipropellant = 0;
 		int fuelCapacityOxidizer = 0;
 		int fuelCapacityNuclearWorkingFluid = 0;
@@ -327,17 +324,12 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 								} else if (block instanceof BlockBipropellantRocketMotor) {
 									bipropellantfuelUse += ((IRocketEngine) block).getFuelConsumptionRate(world, xCurr, yCurr, zCurr);
 									thrustBipropellant += ((IRocketEngine)block).getThrust(world, currBlockPos);
-								} else if (block instanceof BlockRocketMotor) {
-									monopropellantfuelUse += ((IRocketEngine) block).getFuelConsumptionRate(world, xCurr, yCurr, zCurr);
-									thrustMonopropellant += ((IRocketEngine)block).getThrust(world, currBlockPos);
 								}
 								stats.addEngineLocation(x, yCurr - actualMinY, z);
 							}
 
 							if(block instanceof IFuelTank) {
-								if (block instanceof BlockFuelTank) {
-									fuelCapacityMonopropellant += (((IFuelTank) block).getMaxFill(world, currBlockPos, state) * ARConfiguration.getCurrentConfig().fuelCapacityMultiplier);
-								} else if (block instanceof BlockBipropellantFuelTank) {
+								if (block instanceof BlockBipropellantFuelTank) {
 									fuelCapacityBipropellant += (((IFuelTank) block).getMaxFill(world, currBlockPos, state) * ARConfiguration.getCurrentConfig().fuelCapacityMultiplier);
 								} else if(block instanceof BlockOxidizerFuelTank) {
 									fuelCapacityOxidizer += (((IFuelTank) block).getMaxFill(world, currBlockPos, state) * ARConfiguration.getCurrentConfig().fuelCapacityMultiplier);
@@ -375,36 +367,34 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 
 			//Set fuel stats
 			//Thrust depending on rocket type
-			stats.setBaseFuelRate(FuelType.LIQUID_MONOPROPELLANT, monopropellantfuelUse);
 			stats.setBaseFuelRate(FuelType.LIQUID_BIPROPELLANT, bipropellantfuelUse);
 			stats.setBaseFuelRate(FuelType.LIQUID_OXIDIZER, bipropellantfuelUse);
 			stats.setBaseFuelRate(FuelType.NUCLEAR_WORKING_FLUID, nuclearWorkingFluidUse);
 			//Fuel storage depending on rocket type
-			stats.setFuelCapacity(FuelType.LIQUID_MONOPROPELLANT, fuelCapacityMonopropellant);
 			stats.setFuelCapacity(FuelType.LIQUID_BIPROPELLANT, fuelCapacityBipropellant);
 			stats.setFuelCapacity(FuelType.LIQUID_OXIDIZER, fuelCapacityOxidizer);
 			stats.setFuelCapacity(FuelType.NUCLEAR_WORKING_FLUID, fuelCapacityNuclearWorkingFluid);
 
 			//Non-fuel stats
 			stats.setWeight(numBlocks);
-			stats.setThrust(Math.max(Math.max(thrustMonopropellant, thrustBipropellant), thrustNuclearTotalLimit));
+			stats.setThrust(Math.max(thrustBipropellant, thrustNuclearTotalLimit));
 
 			//Total stats, used to check if the user has tried to apply two or more types of thrust/fuel
-			int totalFuel = fuelCapacityBipropellant + fuelCapacityNuclearWorkingFluid + fuelCapacityMonopropellant;
-			int totalFuelUse = bipropellantfuelUse + nuclearWorkingFluidUse + monopropellantfuelUse;
+			int totalFuel = fuelCapacityBipropellant + fuelCapacityNuclearWorkingFluid;
+			int totalFuelUse = bipropellantfuelUse + nuclearWorkingFluidUse;
 
 			//Set status
 			if(invalidBlock)
 				status = ErrorCodes.INVALIDBLOCK;
-			else if (((fuelCapacityBipropellant > 0 && totalFuel > fuelCapacityBipropellant) || (fuelCapacityMonopropellant > 0 && totalFuel > fuelCapacityMonopropellant) || (fuelCapacityNuclearWorkingFluid > 0 && totalFuel > fuelCapacityNuclearWorkingFluid))
+			else if (((fuelCapacityBipropellant > 0 && totalFuel > fuelCapacityBipropellant) || (fuelCapacityNuclearWorkingFluid > 0 && totalFuel > fuelCapacityNuclearWorkingFluid))
 					||
-					((thrustBipropellant > 0 && totalFuelUse > bipropellantfuelUse) || (thrustMonopropellant > 0 && totalFuelUse > monopropellantfuelUse) || (thrustNuclearTotalLimit > 0 && totalFuelUse > nuclearWorkingFluidUse)))
+					((thrustBipropellant > 0 && totalFuelUse > bipropellantfuelUse) || (thrustNuclearTotalLimit > 0 && totalFuelUse > nuclearWorkingFluidUse)))
 			    status = ErrorCodes.COMBINEDTHRUST;
 			else if(!hasGuidance && !hasSatellite)
 				status = ErrorCodes.NOGUIDANCE;
 			else if(getThrust() <= getNeededThrust())
 				status = ErrorCodes.NOENGINES;
-			else if(((thrustBipropellant > 0) && getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT)) || ((thrustMonopropellant > 0) && getFuel(FuelType.LIQUID_MONOPROPELLANT) < getNeededFuel(FuelType.LIQUID_MONOPROPELLANT)) || ((thrustNuclearTotalLimit > 0) && getFuel(FuelType.NUCLEAR_WORKING_FLUID) < getNeededFuel(FuelType.NUCLEAR_WORKING_FLUID)))
+			else if(((thrustBipropellant > 0) && getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT)) || ((thrustNuclearTotalLimit > 0) && getFuel(FuelType.NUCLEAR_WORKING_FLUID) < getNeededFuel(FuelType.NUCLEAR_WORKING_FLUID)))
 				status = ErrorCodes.NOFUEL;
 			else
 				status = ErrorCodes.SUCCESS;
@@ -748,7 +738,7 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 	protected void updateText() {
 		thrustText.setText(isScanning() ? (LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.thrust") + ": ???") :  String.format("%s: %dkN",LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.thrust"), getThrust() * 10));
 		weightText.setText(isScanning() ? (LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.weight") + ": ???")  : String.format("%s: %.2fkN", LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.weight"), (getWeight() * 10 * getGravityMultiplier()) ));
-		fuelText.setText(isScanning() ? (LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.fuel") + ": ???") :  String.format("%s: %dmb/s", LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.fuel"), getRocketStats().getBaseFuelRate((stats.getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT) > 0) ? FuelType.LIQUID_MONOPROPELLANT : (stats.getFuelCapacity(FuelType.NUCLEAR_WORKING_FLUID) > 0) ? FuelType.NUCLEAR_WORKING_FLUID : FuelType.LIQUID_BIPROPELLANT)));
+		fuelText.setText(isScanning() ? (LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.fuel") + ": ???") :  String.format("%s: %dmb/s", LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.fuel"), getRocketStats().getBaseFuelRate((stats.getFuelCapacity(FuelType.NUCLEAR_WORKING_FLUID) > 0) ? FuelType.NUCLEAR_WORKING_FLUID : FuelType.LIQUID_BIPROPELLANT)));
 		accelerationText.setText(isScanning() ? (LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.acc") + ": ???") : String.format("%s: %.2fm/s\u00b2", LibVulpes.proxy.getLocalizedString("msg.rocketbuilder.acc"), getAcceleration(getGravityMultiplier())*20f));
 		if(!world.isRemote) { 
 			if(getRocketPadBounds(world, pos) == null)
@@ -811,7 +801,7 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 
 		switch(id) {
 		case 0:
-			FuelType fuelType = (stats.getBaseFuelRate(FuelType.LIQUID_MONOPROPELLANT) > 0) ? FuelType.LIQUID_MONOPROPELLANT : (stats.getBaseFuelRate(FuelType.NUCLEAR_WORKING_FLUID) > 0) ? FuelType.NUCLEAR_WORKING_FLUID : FuelType.LIQUID_BIPROPELLANT;
+			FuelType fuelType = (stats.getBaseFuelRate((stats.getBaseFuelRate(FuelType.NUCLEAR_WORKING_FLUID) > 0) ? FuelType.NUCLEAR_WORKING_FLUID : FuelType.LIQUID_BIPROPELLANT;
 			return (this.getAcceleration(getGravityMultiplier()) > 0) ? MathHelper.clamp(0.5f + 0.5f*((this.getFuel(fuelType) - this.getNeededFuel(fuelType))/this.getNeededFuel(fuelType)), 0f, 1f) : 0;
 		case 1:
 			return MathHelper.clamp(0.5f + this.getAcceleration(getGravityMultiplier())*10, 0f, 1f);
@@ -857,18 +847,18 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 	@Override
 	public void setData(int id, int value) {
 		switch(id) {
-		case 0:
+/*		case 0:
 			getRocketStats().setFuelRate(FuelType.LIQUID_MONOPROPELLANT, value);
-			break;
+			break;*/
 		case 1:
 			getRocketStats().setWeight(value);
 			break;
 		case 2:
 			getRocketStats().setThrust(value);
 			break;
-		case 3:
+/*		case 3:
 			getRocketStats().setFuelCapacity(FuelType.LIQUID_MONOPROPELLANT, value);
-			break;
+			break;*/
 		case 4:
 			setStatus(value);
 		}
@@ -878,14 +868,14 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 	@Override
 	public int getData(int id) {
 		switch(id) {
-		case 0:
-			return getRocketStats().getBaseFuelRate(FuelType.LIQUID_MONOPROPELLANT);
+/*		case 0:
+			return getRocketStats().getBaseFuelRate(FuelType.LIQUID_MONOPROPELLANT);*/
 		case 1:
 			return getRocketStats().getWeight();
 		case 2:
 			return getRocketStats().getThrust();
-		case 3:
-			return getRocketStats().getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT);
+/*		case 3:
+			return getRocketStats().getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT);*/
 		case 4:
 			return getStatus().ordinal();
 		}

@@ -164,14 +164,15 @@ public class BuildRocketTest extends BaseTest {
 		final int centerX = centerBottom.getX();
 		final int bottomY = centerBottom.getY();
 		final int centerZ = centerBottom.getZ();
-		
-		world.setBlockState(new BlockPos(centerX-1,  bottomY, centerZ), AdvancedRocketryBlocks.blockAdvEngine.getDefaultState());
-		world.setBlockState(new BlockPos(centerX+1,  bottomY, centerZ), AdvancedRocketryBlocks.blockAdvEngine.getDefaultState());
-		
-		for(int xOffset=-1; xOffset <= 1; xOffset++)
-			for(int yOffset=1; yOffset <= 2; yOffset++)
-				world.setBlockState(new BlockPos(centerX+xOffset,  bottomY+yOffset, centerZ), AdvancedRocketryBlocks.blockFuelTank.getDefaultState());
-		
+
+		world.setBlockState(new BlockPos(centerX-1,  bottomY, centerZ), AdvancedRocketryBlocks.blockAdvBipropellantEngine.getDefaultState());
+		world.setBlockState(new BlockPos(centerX+1,  bottomY, centerZ), AdvancedRocketryBlocks.blockAdvBipropellantEngine.getDefaultState());
+
+		for(int xOffset=-1; xOffset <= 1; xOffset++) {
+			world.setBlockState(new BlockPos(centerX+xOffset,  bottomY+1 centerZ), AdvancedRocketryBlocks.blockBipropellantFuelTank.getDefaultState());
+			world.setBlockState(new BlockPos(centerX+xOffset,  bottomY+2 centerZ), AdvancedRocketryBlocks.blockOxidizerFuelTank.getDefaultState());
+		}
+
 		world.setBlockState(new BlockPos(centerX,  bottomY+3, centerZ), AdvancedRocketryBlocks.blockGuidanceComputer.getDefaultState());
 		world.setBlockState(new BlockPos(centerX,  bottomY+4, centerZ), AdvancedRocketryBlocks.blockGenericSeat.getDefaultState());
 	}
@@ -193,27 +194,23 @@ public class BuildRocketTest extends BaseTest {
 		//Build the rocket
 		((TileRocketAssemblingMachine)tile).useNetworkData(player, Side.SERVER, (byte) 1, new NBTTagCompound());
 	}
-	
-	public void mountPlayerToRocket(EntityPlayer player, EntityRocket rocket)
-	{
+
+	public void mountPlayerToRocket(EntityPlayer player, EntityRocket rocket) {
 		player.startRiding(rocket);
 	}
-	
-	public void putStationIntoRocket(EntityRocket rocket, int stationId)
-	{
+
+	public void putStationIntoRocket(EntityRocket rocket, int stationId) {
 		ItemStack stack = new ItemStack(AdvancedRocketryItems.itemSpaceStationChip);
 		ItemStationChip.setUUID(stack, stationId);
 		rocket.storage.getGuidanceComputer().setInventorySlotContents(0, stack);
 	}
-	
-	
-	public void FuelRocket(EntityRocket rocket)
-	{
-		rocket.setFuelAmount(FuelRegistry.FuelType.LIQUID_MONOPROPELLANT, rocket.getFuelCapacity(FuelRegistry.FuelType.LIQUID_MONOPROPELLANT));
+
+	public void FuelRocket(EntityRocket rocket) {
+		rocket.setFuelAmount(FuelRegistry.FuelType.LIQUID_BIPROPELLANT, rocket.getFuelCapacity(FuelRegistry.FuelType.LIQUID_BIPROPELLANT));
+		rocket.setFuelAmount(FuelRegistry.FuelType.LIQUID_OXIDIZER, rocket.getFuelCapacity(FuelRegistry.FuelType.LIQUID_OXIDIZER));
 	}
-	
-	public EntityRocket findRocketOnPad(World world)
-	{
+
+	public EntityRocket findRocketOnPad(World world) {
 		return finishBuildingRocket(world);
 	}
 	

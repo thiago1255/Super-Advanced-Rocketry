@@ -12,7 +12,6 @@ public class FuelRegistry {
 	public static final FuelRegistry instance = new FuelRegistry();
 	
 	public enum FuelType {
-		LIQUID_MONOPROPELLANT,		//Used in ground to space rockets
 		LIQUID_BIPROPELLANT,
 		LIQUID_OXIDIZER,
 		NUCLEAR_WORKING_FLUID,

@@ -7,11 +7,12 @@ Intended to make some features (some already suggested including):
 - [ ] Feature removals **BY REQUEST THEY CAN BE RE-ADDED ON ANOTHER BRANCH**:
 	- [x] Remove sattelites, gas & mining mission
 	- [x] Remove microwave generator & terraforming
-	- [ ] Remove monopropelent rocket (keep bipropelent and nuclear)
+	- [x] Remove monopropelent rocket (keep bipropelent and nuclear)
 	- [x] Remove singleblock solar panel (if re-added will not be affected by allowFE)
 	- Some other cleanups
 - Some recipe changes
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
+- [ ] CAMERA
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
 - [ ] Add multiblocks on space stations to replace sattelites
 	- [ ] Square radar like MIR's (need link on ore scanner orbiting body)
@@ -21,12 +22,16 @@ Intended to make some features (some already suggested including):
 - [ ] Add a way to capture meteors on space stations instead of mining missions
 - [ ] Gas collection probe on space station
 - [ ] Antennas to exchange data
+	- [ ] Same mutiblock, with some cosmetical skins to choose
+	- [ ] Be required to connect rocket monitoring thing
+	- [ ] Transfer (data || camera) && redstone (all channels for mods that add them ?)
 - [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
 - [ ] Option to remove the hability to use warp core on rocket
 - [ ] Option to make warp core require energy to operate
-- [ ] Option to require nitrogen AND oxygen to breatable air
+- [ ] Option to require rocket to have energy (fueled with fueling station)
+- [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
 - [ ] Add fuel engines required to travel with space station alongside with warp thing
 - [ ] Add multiblocks computers/data stuff

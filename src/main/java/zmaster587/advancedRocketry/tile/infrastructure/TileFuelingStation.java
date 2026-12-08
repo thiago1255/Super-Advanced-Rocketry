@@ -77,7 +77,7 @@ public class TileFuelingStation extends TileARInventoriedConsumerTank implements
 
 				//Check to see if we should set the rocket fuel
 				if (linkedRocket.stats.getFuelFluid().equals("null")) {
-					if ((FuelRegistry.instance.isFuel(FuelType.LIQUID_MONOPROPELLANT, currentFluid) && linkedRocket.getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT) > 0) || (FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT, currentFluid) && linkedRocket.getFuelCapacity(FuelType.LIQUID_BIPROPELLANT) > 0))
+					if (FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT, currentFluid) && (linkedRocket.getFuelCapacity(FuelType.LIQUID_BIPROPELLANT) > 0))
 						linkedRocket.stats.setFuelFluid(currentFluid.getName());
 				}
 				if (linkedRocket.stats.getOxidizerFluid().equals("null")) {
@@ -138,7 +138,7 @@ public class TileFuelingStation extends TileARInventoriedConsumerTank implements
 
 	@Override
 	public boolean canFill(Fluid fluid) {
-		return FuelRegistry.instance.isFuel(FuelType.LIQUID_MONOPROPELLANT,fluid) || FuelRegistry.instance.isFuel(FuelType.NUCLEAR_WORKING_FLUID,fluid) || FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT,fluid) || FuelRegistry.instance.isFuel(FuelType.LIQUID_OXIDIZER,fluid);
+		return FuelRegistry.instance.isFuel(FuelType.NUCLEAR_WORKING_FLUID,fluid) || FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT,fluid) || FuelRegistry.instance.isFuel(FuelType.LIQUID_OXIDIZER,fluid);
 	}
 
 

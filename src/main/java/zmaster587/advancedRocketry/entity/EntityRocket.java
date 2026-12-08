@@ -140,7 +140,6 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 		SENDSPACEPOS
 	}
 
-	private static final DataParameter<Integer> fuelLevelMonopropellant =  EntityDataManager.createKey(EntityRocket.class, DataSerializers.VARINT);
 	private static final DataParameter<Integer> fuelLevelBipropellant =  EntityDataManager.createKey(EntityRocket.class, DataSerializers.VARINT);
 	private static final DataParameter<Integer> fuelLevelOxidizer =  EntityDataManager.createKey(EntityRocket.class, DataSerializers.VARINT);
 	private static final DataParameter<Integer> fuelLevelNuclearWorkingFluid =  EntityDataManager.createKey(EntityRocket.class, DataSerializers.VARINT);
@@ -396,9 +395,6 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 			int amount;
 
 			switch(fuelType) {
-				case LIQUID_MONOPROPELLANT:
-					amount = dataManager.get(fuelLevelMonopropellant);
-					break;
 				case LIQUID_BIPROPELLANT:
 					amount = dataManager.get(fuelLevelBipropellant);
 					break;
@@ -437,10 +433,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	 * @param amt sets the amount of monopropellant fuel in the rocket
 	 */
 	public void setFuelAmount(@Nonnull FuelType fuelType, int amt) {
-		if (fuelType == FuelType.LIQUID_MONOPROPELLANT) {
-			dataManager.set(fuelLevelMonopropellant, amt);
-			dataManager.setDirty(fuelLevelMonopropellant);
-		} else if (fuelType == FuelType.LIQUID_BIPROPELLANT) {
+		if (fuelType == FuelType.LIQUID_BIPROPELLANT) {
 			dataManager.set(fuelLevelBipropellant, amt);
 			dataManager.setDirty(fuelLevelBipropellant);
 		} else if (fuelType == FuelType.LIQUID_OXIDIZER) {
@@ -479,12 +472,10 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	 */
 	@Nullable
 	public FuelType getRocketFuelType() {
-		if (getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT) > 0)
-			return FuelType.LIQUID_MONOPROPELLANT;
-		else if (getFuelCapacity(FuelType.LIQUID_BIPROPELLANT) > 0)
+		if (getFuelCapacity(FuelType.LIQUID_BIPROPELLANT) > 0)
 			return FuelType.LIQUID_BIPROPELLANT;
 		else if (getFuelCapacity(FuelType.NUCLEAR_WORKING_FLUID) > 0)
-		    return FuelType.NUCLEAR_WORKING_FLUID;
+			return FuelType.NUCLEAR_WORKING_FLUID;
 		return null;
 	}
 
@@ -548,7 +539,6 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	@Override
 	protected void entityInit() {
 		this.dataManager.register(INFLIGHT, false);
-		this.dataManager.register(fuelLevelMonopropellant, 0);
 		this.dataManager.register(fuelLevelBipropellant, 0);
 		this.dataManager.register(fuelLevelOxidizer, 0);
 		this.dataManager.register(fuelLevelNuclearWorkingFluid, 0);
@@ -653,12 +643,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	 * @return boolean on whether said fluid stack can fit into the rocket's internal fuel point storage
 	 */
 	public boolean canRocketFitFluid(FluidStack fluidStack) {
-		if (FuelRegistry.instance.isFuel(FuelType.LIQUID_MONOPROPELLANT, fluidStack.getFluid())) {
-			boolean isCorrectFluid = stats.getFuelFluid().equals("null") || fluidStack.getFluid() == FluidRegistry.getFluid(stats.getFuelFluid());
-			if (stats.getFuelFluid().equals("null") && isCorrectFluid)
-				stats.setFuelFluid(fluidStack.getFluid().getName());
-			return isCorrectFluid;
-		} else if (FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT, fluidStack.getFluid())) {
+		if (FuelRegistry.instance.isFuel(FuelType.LIQUID_BIPROPELLANT, fluidStack.getFluid())) {
 			boolean isCorrectFluid = stats.getFuelFluid().equals("null") || fluidStack.getFluid() == FluidRegistry.getFluid(stats.getFuelFluid());
 			if (stats.getFuelFluid().equals("null") && isCorrectFluid)
 				stats.setFuelFluid(fluidStack.getFluid().getName());
@@ -2213,7 +2198,6 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 				case LIQUID_BIPROPELLANT:
 					return (getFuelAmount(FuelType.LIQUID_OXIDIZER) / (float) getFuelCapacity(FuelType.LIQUID_OXIDIZER) +
 							getFuelAmount(fuelType)) / (float) getFuelCapacity(fuelType);
-				case LIQUID_MONOPROPELLANT:
 				case NUCLEAR_WORKING_FLUID:
 					return getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType);
 			}

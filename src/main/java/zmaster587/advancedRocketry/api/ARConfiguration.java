@@ -51,7 +51,7 @@ public class ARConfiguration {
 	private final static String CLIENT = "Client";
 	public static Logger logger = LogManager.getLogger(Constants.modId);
 
-	private static String[] sealableBlockWhiteList, sealableBlockBlackList, breakableTorches,  blackListRocketBlocksStr, harvestableGasses, spawnableGasses, entityList, geodeOres, blackHoleGeneratorTiming, orbitalLaserOres, liquidMonopropellant, liquidBipropellantFuel, liquidBipropellantOxidizer, liquidNuclearWorkingFluid;
+	private static String[] sealableBlockWhiteList, sealableBlockBlackList, breakableTorches,  blackListRocketBlocksStr, harvestableGasses, spawnableGasses, entityList, geodeOres, blackHoleGeneratorTiming, orbitalLaserOres, liquidBipropellantFuel, liquidBipropellantOxidizer, liquidNuclearWorkingFluid;
 
 
 	//Only to be set in preinit
@@ -487,7 +487,6 @@ public class ARConfiguration {
 		//Rockets
 		arConfig.rocketRequireFuel = config.get(ROCKET, "rocketsRequireFuel", true, "Set to false if rockets should not require fuel to fly").getBoolean();
 		arConfig.canBeFueledByHand = config.get(ROCKET, "canBeFueledByHand", true, "Set to false if rockets should not be able to be fueled by and and will require a fueling station").getBoolean();
-		liquidMonopropellant = config.get(ROCKET, "rocketFuels", new String[] {"rocketfuel;2"}, "List of fluid names for fluids that can be used as rocket monopropellants").getStringList();
 		liquidBipropellantFuel = config.get(ROCKET, "rocketBipropellants", new String[] {"hydrogen"}, "List of fluid names for fluids that can be used as rocket bipropellant fuels").getStringList();
 		liquidBipropellantOxidizer = config.get(ROCKET, "rocketOxidizers", new String[] {"oxygen"}, "List of fluid names for fluids that can be used as rocket bipropellant oxidizers").getStringList();
 		liquidNuclearWorkingFluid = config.get(ROCKET, "rocketNuclearWorkingFluids", new String[] {"hydrogen"}, "List of fluid names for fluids that can be used as rocket nuclear working fluids").getStringList();
@@ -561,22 +560,6 @@ public class ARConfiguration {
 
 		//Register fuels
 		logger.info("Start registering liquid rocket fuels");
-		for(String str : liquidMonopropellant) {
-			String[] splitStr = str.split(";");
-			Fluid fluid = FluidRegistry.getFluid(splitStr[0]);
-			float multiplier = 1.0f;
-			if (splitStr.length > 1) {
-				multiplier = Float.parseFloat(splitStr[1]);
-			}
-
-			if(fluid != null) {
-				logger.info("Registering fluid "+ str + " as rocket monopropellant");
-				FuelRegistry.instance.registerFuel(FuelType.LIQUID_MONOPROPELLANT, fluid, multiplier);
-			}
-			else
-				logger.warn("Fluid name" + str  + " is not a registered fluid!");
-		}
-		liquidMonopropellant = null; //clean up
 		for(String str : liquidBipropellantFuel) {
 			String[] splitStr = str.split(";");
 			Fluid fluid = FluidRegistry.getFluid(splitStr[0]);

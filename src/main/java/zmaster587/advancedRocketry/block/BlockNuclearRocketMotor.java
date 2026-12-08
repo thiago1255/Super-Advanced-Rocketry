@@ -4,7 +4,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class BlockNuclearRocketMotor extends BlockRocketMotor {
+public class BlockNuclearRocketMotor extends BlockBipropellantRocketMotor {
 
 	public BlockNuclearRocketMotor(Material mat) {
 		super(mat);
@@ -13,10 +13,5 @@ public class BlockNuclearRocketMotor extends BlockRocketMotor {
 	@Override
 	public int getThrust(World world, BlockPos pos) {
 		return 35;
-	}
-	
-	@Override
-	public int getFuelConsumptionRate(World world, int x, int y, int z) {
-		return 1;
 	}
 }
