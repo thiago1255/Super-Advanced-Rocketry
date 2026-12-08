@@ -44,7 +44,6 @@ public class AdvancedRocketryBlocks {
 	public static Block blockHydrogenFluid;
 	public static Block blockChemicalReactor;
 	public static Block blockPrecisionLaserEngraver;
-	public static Block blockFuelFluid;
 	public static Block blockOxygenVent;
 	public static Block blockCO2Scrubber;
 	public static Block blockOxygenCharger;

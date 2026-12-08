@@ -169,8 +169,8 @@ public class BuildRocketTest extends BaseTest {
 		world.setBlockState(new BlockPos(centerX+1,  bottomY, centerZ), AdvancedRocketryBlocks.blockAdvBipropellantEngine.getDefaultState());
 
 		for(int xOffset=-1; xOffset <= 1; xOffset++) {
-			world.setBlockState(new BlockPos(centerX+xOffset,  bottomY+1 centerZ), AdvancedRocketryBlocks.blockBipropellantFuelTank.getDefaultState());
-			world.setBlockState(new BlockPos(centerX+xOffset,  bottomY+2 centerZ), AdvancedRocketryBlocks.blockOxidizerFuelTank.getDefaultState());
+			world.setBlockState(new BlockPos(centerX+xOffset, bottomY+1, centerZ), AdvancedRocketryBlocks.blockBipropellantFuelTank.getDefaultState());
+			world.setBlockState(new BlockPos(centerX+xOffset, bottomY+2, centerZ), AdvancedRocketryBlocks.blockOxidizerFuelTank.getDefaultState());
 		}
 
 		world.setBlockState(new BlockPos(centerX,  bottomY+3, centerZ), AdvancedRocketryBlocks.blockGuidanceComputer.getDefaultState());
