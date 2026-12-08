@@ -172,7 +172,7 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 
 	public float getGravityMultiplier () { return DimensionManager.getInstance().getDimensionProperties(world.provider.getDimension()).getGravitationalMultiplier(); }
 
-	public int getFuel(@Nullable FuelType fuelType) {return (int) (stats.getFuelCapacity(fuelType)*ARConfiguration.getCurrentConfig().fuelCapacityMultiplier);}
+	public int getFuel(@Nullable FuelType fuelType) {return (stats.getFuelCapacity(fuelType);}
 
 	public boolean isBuilding() { return building; }
 
@@ -389,12 +389,14 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 			else if (((fuelCapacityBipropellant > 0 && totalFuel > fuelCapacityBipropellant) || (fuelCapacityNuclearWorkingFluid > 0 && totalFuel > fuelCapacityNuclearWorkingFluid))
 					||
 					((thrustBipropellant > 0 && totalFuelUse > bipropellantfuelUse) || (thrustNuclearTotalLimit > 0 && totalFuelUse > nuclearWorkingFluidUse)))
-			    status = ErrorCodes.COMBINEDTHRUST;
+				status = ErrorCodes.COMBINEDTHRUST;
 			else if(!hasGuidance && !hasSatellite)
 				status = ErrorCodes.NOGUIDANCE;
 			else if(getThrust() <= getNeededThrust())
 				status = ErrorCodes.NOENGINES;
-			else if(((thrustBipropellant > 0) && getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT)) || ((thrustNuclearTotalLimit > 0) && getFuel(FuelType.NUCLEAR_WORKING_FLUID) < getNeededFuel(FuelType.NUCLEAR_WORKING_FLUID)))
+			else if( (thrustBipropellant > 0) && (getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT) || getFuel(FuelType.LIQUID_OXIDIZER) < getNeededFuel(FuelType.LIQUID_OXIDIZER) )
+				status = ErrorCodes.NOFUEL;
+			else if( (thrustNuclearTotalLimit > 0) && getFuel(FuelType.NUCLEAR_WORKING_FLUID) < getNeededFuel(FuelType.NUCLEAR_WORKING_FLUID) )
 				status = ErrorCodes.NOFUEL;
 			else
 				status = ErrorCodes.SUCCESS;
@@ -847,18 +849,12 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 	@Override
 	public void setData(int id, int value) {
 		switch(id) {
-/*		case 0:
-			getRocketStats().setFuelRate(FuelType.LIQUID_MONOPROPELLANT, value);
-			break;*/
 		case 1:
 			getRocketStats().setWeight(value);
 			break;
 		case 2:
 			getRocketStats().setThrust(value);
 			break;
-/*		case 3:
-			getRocketStats().setFuelCapacity(FuelType.LIQUID_MONOPROPELLANT, value);
-			break;*/
 		case 4:
 			setStatus(value);
 		}
@@ -868,14 +864,10 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 	@Override
 	public int getData(int id) {
 		switch(id) {
-/*		case 0:
-			return getRocketStats().getBaseFuelRate(FuelType.LIQUID_MONOPROPELLANT);*/
 		case 1:
 			return getRocketStats().getWeight();
 		case 2:
 			return getRocketStats().getThrust();
-/*		case 3:
-			return getRocketStats().getFuelCapacity(FuelType.LIQUID_MONOPROPELLANT);*/
 		case 4:
 			return getStatus().ordinal();
 		}

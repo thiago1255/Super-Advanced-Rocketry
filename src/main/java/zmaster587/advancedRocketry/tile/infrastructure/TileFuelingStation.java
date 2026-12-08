@@ -70,7 +70,7 @@ public class TileFuelingStation extends TileARInventoriedConsumerTank implements
 	@Override
 	public void performFunction() {
 		if(!world.isRemote) {
-			//Lock rocket to a specific fluid so that it has only one oxidizer/bipropellant/monopropellant/etc
+			//Lock rocket to a specific fluid so that it has only one oxidizer/bipropellant/etc
 			FluidStack currentFluidStack = tank.getFluid();
 			if (currentFluidStack != null) {
 				Fluid currentFluid = currentFluidStack.getFluid();

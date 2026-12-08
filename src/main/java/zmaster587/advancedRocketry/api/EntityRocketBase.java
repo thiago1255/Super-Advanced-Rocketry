@@ -76,7 +76,7 @@ public abstract class EntityRocketBase extends Entity {
 	/**
 	 * Updates the data option
 	 * @param fuelType
-	 * @param amt sets the amount of monopropellant fuel in the rocket
+	 * @param amt sets the amount of fuel in the rocket
 	 */
 	public abstract void setFuelAmount(@Nonnull FuelRegistry.FuelType fuelType, int amt);
 

@@ -430,7 +430,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	/**
 	 * Updates the data option
 	 * @param fuelType
-	 * @param amt sets the amount of monopropellant fuel in the rocket
+	 * @param amt sets the amount of fuel in the rocket
 	 */
 	public void setFuelAmount(@Nonnull FuelType fuelType, int amt) {
 		if (fuelType == FuelType.LIQUID_BIPROPELLANT) {
@@ -2197,7 +2197,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 			switch (fuelType) {
 				case LIQUID_BIPROPELLANT:
 					return (getFuelAmount(FuelType.LIQUID_OXIDIZER) / (float) getFuelCapacity(FuelType.LIQUID_OXIDIZER) +
-							getFuelAmount(fuelType)) / (float) getFuelCapacity(fuelType);
+							getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType)) / 2f;
 				case NUCLEAR_WORKING_FLUID:
 					return getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType);
 			}
