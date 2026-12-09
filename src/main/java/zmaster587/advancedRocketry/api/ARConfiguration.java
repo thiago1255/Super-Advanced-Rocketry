@@ -476,7 +476,6 @@ public class ARConfiguration {
 		arConfig.stationSkyOverride = config.get(CLIENT, "StationSkyOverride", true, "If true, AR will use a custom skybox on space stations").getBoolean();
 		arConfig.planetSkyOverride = config.get(CLIENT, "PlanetSkyOverride", true, "If true, AR will use a custom skybox on planets").getBoolean();
 		arConfig.skyOverride = config.get(CLIENT, "overworldSkyOverride", true).getBoolean();
-		arConfig.advancedVFX = config.get(CLIENT, "advancedVFX", true, "Advanced visual effects").getBoolean();
 		arConfig.enableNausea = config.get(CLIENT, "EnableAtmosphericNausea", true, "If true, allows players to experience nausea on non-standard atmosphere types").getBoolean();
 		arConfig.electricPlantsSpawnLightning = config.get(CLIENT, "electricPlantsSpawnLightning", true, "Should Electric Mushrooms be able to spawn lightning").getBoolean();
 
@@ -837,9 +836,6 @@ public class ARConfiguration {
 	public double fuelCapacityMultiplier;
 
 	@ConfigProperty
-	public int maxBiomes = 512;
-
-	@ConfigProperty
 	public boolean rocketRequireFuel = true;
 
 	@ConfigProperty
@@ -923,9 +919,6 @@ public class ARConfiguration {
 	public float EUMult;
 
 	@ConfigProperty
-	public float RFMult;
-
-	@ConfigProperty
 	public boolean overrideGCAir;
 
 	@ConfigProperty
@@ -942,9 +935,6 @@ public class ARConfiguration {
 
 	@ConfigProperty
 	public boolean automaticRetroRockets;
-
-	@ConfigProperty
-	public boolean advancedVFX;
 
 	@ConfigProperty
 	public boolean enableLaserDrill;

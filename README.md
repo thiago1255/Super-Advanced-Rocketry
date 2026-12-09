@@ -4,13 +4,13 @@
 
 Intended to make some features (some already suggested including):
 
-- [ ] Feature removals **BY REQUEST THEY CAN BE RE-ADDED ON ANOTHER BRANCH**:
+- [x] Feature removals **BY REQUEST THEY CAN BE RE-ADDED ON ANOTHER BRANCH**:
 	- [x] Remove sattelites, gas & mining mission
 	- [x] Remove microwave generator & terraforming
 	- [x] Remove monopropelent rocket (keep bipropelent and nuclear)
 	- [x] Remove singleblock solar panel (if re-added will not be affected by allowFE)
-	- Some other cleanups
-- Some recipe changes
+	- [x] Some other cleanups
+- Some recipe changes, fixes, changes, art, etc
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] CAMERA
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
