@@ -166,13 +166,17 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 
 	public int getThrust() { return stats.getThrust(); }
 
-	public float getNeededThrust() {return getWeight();}
+	public float getNeededThrust() {
+		return getWeight() * (ARConfiguration.getCurrentConfig().gravityAffectsFuel ? getGravityMultiplier() : 1);
+	}
 
 	public float getNeededFuel(@Nonnull FuelType fuelType) { return getAcceleration( getGravityMultiplier() ) > 0 ? 2*stats.getBaseFuelRate(fuelType)*MathHelper.sqrt((2*(ARConfiguration.getCurrentConfig().orbit-this.getPos().getY()))/getAcceleration(getGravityMultiplier())) : 0; }
 
 	public float getGravityMultiplier () { return DimensionManager.getInstance().getDimensionProperties(world.provider.getDimension()).getGravitationalMultiplier(); }
 
-	public int getFuel(@Nullable FuelType fuelType) {return (stats.getFuelCapacity(fuelType);}
+	public int getFuel(@Nullable FuelType fuelType) {
+		return stats.getFuelCapacity(fuelType);
+	}
 
 	public boolean isBuilding() { return building; }
 
@@ -394,7 +398,7 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 				status = ErrorCodes.NOGUIDANCE;
 			else if(getThrust() <= getNeededThrust())
 				status = ErrorCodes.NOENGINES;
-			else if( (thrustBipropellant > 0) && (getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT) || getFuel(FuelType.LIQUID_OXIDIZER) < getNeededFuel(FuelType.LIQUID_OXIDIZER) )
+			else if( (thrustBipropellant > 0) && (getFuel(FuelType.LIQUID_BIPROPELLANT) < getNeededFuel(FuelType.LIQUID_BIPROPELLANT) || getFuel(FuelType.LIQUID_OXIDIZER) < getNeededFuel(FuelType.LIQUID_OXIDIZER)) )
 				status = ErrorCodes.NOFUEL;
 			else if( (thrustNuclearTotalLimit > 0) && getFuel(FuelType.NUCLEAR_WORKING_FLUID) < getNeededFuel(FuelType.NUCLEAR_WORKING_FLUID) )
 				status = ErrorCodes.NOFUEL;
@@ -786,7 +790,6 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 		for(int i = 0; i < 5; i++)
 			modules.add(new ModuleSync(i, this));
 
-
 		return modules;
 	}
 
@@ -804,7 +807,11 @@ public class TileRocketAssemblingMachine extends TileAREnergyConsumer implements
 		switch(id) {
 		case 0:
 			FuelType fuelType = (stats.getBaseFuelRate(FuelType.NUCLEAR_WORKING_FLUID) > 0) ? FuelType.NUCLEAR_WORKING_FLUID : FuelType.LIQUID_BIPROPELLANT;
-			return (this.getAcceleration(getGravityMultiplier()) > 0) ? MathHelper.clamp(0.5f + 0.5f*((this.getFuel(fuelType) - this.getNeededFuel(fuelType))/this.getNeededFuel(fuelType)), 0f, 1f) : 0;
+			if(getAcceleration(getGravityMultiplier()) <= 0) return 0;
+			float needed = getNeededFuel(fuelType);
+			if(needed <= 0) return 1f;
+			float fuel = (fuelType == FuelType.LIQUID_BIPROPELLANT) ? Math.min(getFuel(fuelType), getFuel(FuelType.LIQUID_OXIDIZER)) : getFuel(fuelType);
+			return MathHelper.clamp(0.5f + 0.5f*((fuel - needed)/needed), 0f, 1f);
 		case 1:
 			return MathHelper.clamp(0.5f + this.getAcceleration(getGravityMultiplier())*10, 0f, 1f);
 		case 2:

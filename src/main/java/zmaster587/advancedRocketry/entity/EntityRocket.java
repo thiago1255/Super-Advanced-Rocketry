@@ -1092,12 +1092,12 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 			if(burningFuel || descentPhase) {
 				//Burn the rocket fuel
 				if(!world.isRemote && !descentPhase) {
-					setFuelAmount(getRocketFuelType(), getFuelAmount(getRocketFuelType()) - getFuelConsumptionRate(getRocketFuelType()));
+					setFuelAmount(getRocketFuelType(), Math.max(0, getFuelAmount(getRocketFuelType()) - getFuelConsumptionRate(getRocketFuelType())));
 					if (getRocketFuelType() == FuelType.LIQUID_BIPROPELLANT)
-						setFuelAmount(FuelType.LIQUID_OXIDIZER, getFuelAmount(FuelType.LIQUID_OXIDIZER) - getFuelConsumptionRate(FuelType.LIQUID_OXIDIZER));
+						setFuelAmount(FuelType.LIQUID_OXIDIZER, Math.max(0, getFuelAmount(FuelType.LIQUID_OXIDIZER) - getFuelConsumptionRate(FuelType.LIQUID_OXIDIZER)));
 
-				    if (getFuelAmount(getRocketFuelType()) == 0) {
-				    	stats.setFuelFluid("null");
+					if (getFuelAmount(getRocketFuelType()) == 0) {
+						stats.setFuelFluid("null");
 						stats.setWorkingFluid("null");
 					}
 					if (getRocketFuelType() == FuelType.LIQUID_BIPROPELLANT && getFuelAmount(FuelType.LIQUID_OXIDIZER) == 0) {
@@ -2196,8 +2196,12 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 		if(id == 0 && fuelType != null) {
 			switch (fuelType) {
 				case LIQUID_BIPROPELLANT:
-					return (getFuelAmount(FuelType.LIQUID_OXIDIZER) / (float) getFuelCapacity(FuelType.LIQUID_OXIDIZER) +
-							getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType)) / 2f;
+					float oxCapacity = getFuelCapacity(FuelType.LIQUID_OXIDIZER);
+					if(oxCapacity <= 0) return 0;
+					return Math.min(
+						getFuelAmount(FuelType.LIQUID_OXIDIZER) / oxCapacity,
+						getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType)
+					);
 				case NUCLEAR_WORKING_FLUID:
 					return getFuelAmount(fuelType) / (float) getFuelCapacity(fuelType);
 			}
