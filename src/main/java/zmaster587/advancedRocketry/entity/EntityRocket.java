@@ -1563,7 +1563,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 			}
 
 			//Check to see if it's possible to reach
-			if(finalDest != Constants.INVALID_PLANET && (!stats.isNuclear() || DimensionManager.getInstance().getDimensionProperties(finalDest).getStarId() != DimensionManager.getInstance().getDimensionProperties(thisDimId).getStarId()) && !PlanetaryTravelHelper.isTravelAnywhereInPlanetarySystem(finalDest, thisDimId)) {
+			if(finalDest != Constants.INVALID_PLANET && !PlanetaryTravelHelper.isTravelAnywhereInPlanetarySystem(finalDest, thisDimId)) {
 				setError(LibVulpes.proxy.getLocalizedString("error.rocket.notSameSystem"));
 				return;
 			}
@@ -2173,10 +2173,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 				DimensionProperties properties = DimensionManager.getEffectiveDimId(world, this.getPosition());
 				while(properties.getParentProperties() != null) properties = properties.getParentProperties();
 
-				if(stats.isNuclear())
-					container = new ModulePlanetSelector(properties.getStarId(), zmaster587.libVulpes.inventory.TextureResources.starryBG, this, this, true);
-				else
-					container = new ModulePlanetSelector(properties.getId(), zmaster587.libVulpes.inventory.TextureResources.starryBG, this, false);
+				container = new ModulePlanetSelector(properties.getId(), zmaster587.libVulpes.inventory.TextureResources.starryBG, this, false);
 				container.setOffset(1000, 1000);
 				modules.add(container);
 			}

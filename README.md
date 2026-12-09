@@ -9,6 +9,7 @@ Intended to make some features (some already suggested including):
 	- [x] Remove microwave generator & terraforming
 	- [x] Remove monopropelent rocket (keep bipropelent and nuclear)
 	- [x] Remove singleblock solar panel (if re-added will not be affected by allowFE)
+	- [x] Remove hability to rocket to go outside planet-station-moon
 	- [x] Some other cleanups
 - Some recipe changes, fixes, changes, art, etc
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
@@ -28,7 +29,6 @@ Intended to make some features (some already suggested including):
 - [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
-- [ ] Option to remove the hability to use warp core on rocket
 - [ ] Option to make warp core require energy to operate
 - [ ] Option to require rocket to have energy (fueled with fueling station)
 - [ ] Rework air system
