@@ -46,9 +46,9 @@ public class TileWarpCore extends TileMultiPowerConsumer {
 	private static Object[][][] withPowerPlug() {
 		Object[][][] powered = structure.clone();
 		powered[0] = new Object[][] {
-			{"blockWarpCoreRim", "P", "blockWarpCoreRim"},
-			{"P", 'I', "P"},
-			{"blockWarpCoreRim", "P", "blockWarpCoreRim"}};
+			{"blockWarpCoreRim", 'P', "blockWarpCoreRim"},
+			{'P', 'I', 'P'},
+			{"blockWarpCoreRim", 'P', "blockWarpCoreRim"}};
 		return powered;
 	}
 
