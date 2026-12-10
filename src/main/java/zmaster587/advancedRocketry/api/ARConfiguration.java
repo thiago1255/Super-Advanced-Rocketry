@@ -448,7 +448,7 @@ public class ARConfiguration {
 		arConfig.allowZeroGSpacestations = config.get(STATION, "allowZeroGSpacestations", false, "If true players will be able to completely disable gravity on spacestation.  It's possible to get stuck and require a teleport, you have been warned!").getBoolean();
 		arConfig.fuelPointsPerDilithium = config.get(STATION, "pointsPerDilithium", 500, "How many units of fuel should each Dilithium Crystal give to warp ships", 1, 1000).getInt();
 		arConfig.travelTimeMultiplier = (float)config.get(STATION, "warpTravelTime", 1f, "Multiplier for warp travel time").getDouble();
-		arConfig.warpCoreEnergyUse = config.set(STATION, "warpCoreEnergyUse", 400000, "Amount of energy that the warp core uses per jump. 0 disables the use, each energy plug supports 100000, so the limit is four times that.", 0, 400000).getInt();
+		arConfig.warpCoreEnergyUse = config.get(STATION, "warpCoreEnergyUse", 400000, "Amount of energy that the warp core uses per jump. 0 disables the use, each energy plug supports 100000, so the limit is four times that.", 0, 400000).getInt();
 
 		//Gases
 		harvestableGasses = config.getStringList("harvestableGasses", MISSION, new String[] {}, "list of fluid names that can be harvested as Gas from any gas giant");
@@ -950,7 +950,7 @@ public class ARConfiguration {
 	public float travelTimeMultiplier;
 
 	@ConfigProperty(needsSync=true)
-	public float warpCoreEnergyUse;
+	public int warpCoreEnergyUse;
 
 	@ConfigProperty
 	public int maxBiomesPerPlanet;
@@ -1090,7 +1090,6 @@ public class ARConfiguration {
 
 	@ConfigProperty(needsSync=true)
 	public boolean experimentalSpaceFlight;
-
 
 	@Retention(RetentionPolicy.RUNTIME)
 	@Target(ElementType.FIELD)

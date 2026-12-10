@@ -66,7 +66,7 @@ public class TileWarpCore extends TileMultiPowerConsumer {
 		return ARConfiguration.getCurrentConfig().warpCoreEnergyUse > 0 ? structurePowered : structure;
 	}
 
-	public boolean hasWarpEnergy {
+	public boolean hasWarpEnergy() {
 		return isComplete() && hasEnergy(ARConfiguration.getCurrentConfig().warpCoreEnergyUse);
 	}
 
