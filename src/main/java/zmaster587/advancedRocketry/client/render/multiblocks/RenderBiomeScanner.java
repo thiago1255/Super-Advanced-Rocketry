@@ -7,8 +7,8 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import zmaster587.advancedRocketry.backwardCompat.ModelFormatException;
 import zmaster587.advancedRocketry.backwardCompat.WavefrontObject;
+import zmaster587.advancedRocketry.tile.multiblock.TileBiomeScanner;
 import zmaster587.libVulpes.block.RotatableBlock;
-import zmaster587.libVulpes.tile.multiblock.TileMultiPowerConsumer;
 
 public class RenderBiomeScanner extends TileEntitySpecialRenderer {
 
@@ -27,18 +27,28 @@ public class RenderBiomeScanner extends TileEntitySpecialRenderer {
 	@Override
 	public void render(TileEntity tile, double x, double y, double z,
 			float partialTicks, int destroyStage, float a) {
-		TileMultiPowerConsumer multiBlockTile = (TileMultiPowerConsumer)tile;
+		TileBiomeScanner multiBlockTile = (TileBiomeScanner)tile;
 
 		if(!multiBlockTile.canRender())
 			return;
 
 		GL11.glPushMatrix();
 
-		//Initial setup
-
-		//Rotate and move the model into position
-		EnumFacing front = RotatableBlock.getFront(tile.getWorld().getBlockState(tile.getPos())); //tile.getWorldObj().getBlockMetadata(tile.xCoord, tile.yCoord, tile.zCoord));
-		GL11.glTranslated(x, y, z + 1);
+		switch(multiBlockTile.getVariant() {
+			case 1:
+				GL11.glTranslated(x + .5, y + 1, z + 5);
+				GL11.glRotatef(180, 1, 0, 0);
+				break;
+			case 2:
+				EnumFacing front = RotatableBlock.getFront(tile.getWorld().getBlockState(tile.getPos()));
+				GL11.glTranslated(x + .5 - .5*front.getFrontOffsetX(), y + .5, z + .5 - .5*front.getFrontOffsetZ());
+				GL11.glRotatef(-90f*front.getHorizontalIndex(), 0, 1, 0);
+				GL11.glRotatef(90, 1, 0, 0);
+				break;
+			default:
+				GL11.glTranslated(x + .5, y, z + 5);
+		}
+		GL11.glTranslated(-.5, 0, .5);
 
 		bindTexture(texture);
 		
