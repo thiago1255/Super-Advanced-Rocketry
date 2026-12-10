@@ -333,6 +333,7 @@ msg.warpmon.missingart=Missing Artifact
 msg.warpmon.ready=Ready!
 msg.warpmon.notready=Not Ready
 msg.warpmon.warp=Warp!
+msg.warpmon.noenergy=Warp core needs %d energy to warp
 msg.warpmon.fuelcost=Fuel Cost: 
 msg.warpmon.fuel=Fuel: 
 msg.warpmon.dest=Dest: 

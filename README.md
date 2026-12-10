@@ -13,7 +13,9 @@ Intended to make some features (some already suggested including):
 	- [x] Some other cleanups
 - Some recipe changes, fixes, changes, art, etc
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
+- [ ] Allow invert position of biome scanner
 - [ ] CAMERA
+	- [ ] Add use
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
 - [ ] Add multiblocks on space stations to replace sattelites
 	- [ ] Square radar like MIR's (need link on ore scanner orbiting body)
@@ -29,8 +31,8 @@ Intended to make some features (some already suggested including):
 - [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
-- [ ] Option to make warp core require energy to operate
 - [ ] Option to require rocket to have energy (fueled with fueling station)
+- [x] Option to make warp core require 4 energy ports (in case energy use > 0 per jump)
 - [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
 - [ ] Add fuel engines required to travel with space station alongside with warp thing
@@ -49,6 +51,6 @@ Intended to make some features (some already suggested including):
 	- [ ] Pre-rocket vehicle assembler using altitude controler with water (capsule ?)
 	- [ ] A "portal" that requires contact with bedrock
 	- [ ] Option to disable nether portal
-- More stuff involving space stations (accepting suggestions)
+- [ ] Docking on space stations
 
 ### Original [README](./README_old.md).

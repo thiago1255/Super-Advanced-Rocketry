@@ -1,6 +1,7 @@
 package zmaster587.advancedRocketry.tile.multiblock;
 
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -13,12 +14,16 @@ import zmaster587.advancedRocketry.stations.SpaceObjectManager;
 import zmaster587.advancedRocketry.stations.SpaceStationObject;
 import zmaster587.libVulpes.api.LibVulpesBlocks;
 import zmaster587.libVulpes.block.BlockMeta;
-import zmaster587.libVulpes.tile.multiblock.TileMultiBlock;
+import zmaster587.libVulpes.inventory.modules.ModuleBase;
+import zmaster587.libVulpes.inventory.modules.ModulePower;
+import zmaster587.libVulpes.tile.multiblock.TileMultiPowerConsumer;
 import zmaster587.libVulpes.util.ZUtils;
 
 import javax.annotation.Nonnull;
+import java.util.LinkedList;
+import java.util.List;
 
-public class TileWarpCore extends TileMultiBlock {
+public class TileWarpCore extends TileMultiPowerConsumer {
 	private SpaceStationObject station;
 
 	public static final Object[][][] structure = { 
@@ -36,6 +41,17 @@ public class TileWarpCore extends TileMultiBlock {
 
 	};
 
+	public static final Object[][][] structurePowered = withPowerPlug();
+
+	private static Object[][][] withPowerPlug() {
+		Object[][][] powered = structure.clone();
+		powered[0] = new Object[][] {
+			{"blockWarpCoreRim", "P", "blockWarpCoreRim"},
+			{"P", 'I', "P"},
+			{"blockWarpCoreRim", "P", "blockWarpCoreRim"}};
+		return powered;
+	}
+
 	private SpaceStationObject getSpaceObject() {
 		if(station == null && world.provider.getDimension() == ARConfiguration.getCurrentConfig().spaceDimId) {
 			ISpaceObject spaceObject = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
@@ -47,7 +63,22 @@ public class TileWarpCore extends TileMultiBlock {
 
 	@Override
 	public Object[][][] getStructure() {
-		return structure;
+		return ARConfiguration.getCurrentConfig().warpCoreEnergyUse > 0 ? structurePowered : structure;
+	}
+
+	public boolean hasWarpEnergy {
+		return isComplete() && hasEnergy(ARConfiguration.getCurrentConfig().warpCoreEnergyUse);
+	}
+
+	public void useWarpEnergy() {
+		useEnergy(ARConfiguration.getCurrentConfig().warpCoreEnergyUse);
+	}
+
+	@Override
+	public List<ModuleBase> getModules(int id, EntityPlayer player) {
+		List<ModuleBase> modules = new LinkedList<>();
+		modules.add(new ModulePower(18, 20, getBatteries()));
+		return modules;
 	}
 
 	@Override

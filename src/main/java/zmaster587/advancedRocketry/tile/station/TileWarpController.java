@@ -11,6 +11,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraftforge.fml.relauncher.Side;
 import zmaster587.advancedRocketry.advancements.ARAdvancements;
 import zmaster587.advancedRocketry.api.ARConfiguration;
@@ -490,8 +491,18 @@ public class TileWarpController extends TileEntity implements ITickable, IModula
 		}
 		else if(id == 2) {
 			final SpaceStationObject station = getSpaceObject();
+			final int energyCost = ARConfiguration.getCurrentConfig().warpCoreEnergyUse;
+			final TileWarpCore core = energyCost > 0 && station != null ? getEnergizedWarpCore(station) : null;
+
+			if(energyCost > 0 && core == null && station != null && !station.isAnchored() && station.hasUsableWarpCore()) {
+				player.sendMessage(new TextComponentTranslation("msg.warpmon.noenergy", energyCost));
+				return;
+			}
 
 			if(station != null && !station.isAnchored() && station.hasUsableWarpCore() && station.useFuel(getTravelCost()) != 0 && meetsArtifactReq(DimensionManager.getInstance().getDimensionProperties(station.getDestOrbitingBody()))) {
+				if(core != null)
+					core.useWarpEnergy();
+
 				SpaceObjectManager.getSpaceManager().moveStationToBody(station, station.getDestOrbitingBody(), Math.max(Math.min(getTravelCost()*5, 5000),0));
 
 				for (EntityPlayer player2 : world.getPlayers(EntityPlayer.class, input -> SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(input.getPosition()) == station)) {
@@ -536,6 +547,15 @@ public class TileWarpController extends TileEntity implements ITickable, IModula
 				}
 			}
 		}
+	}
+
+	private TileWarpCore getEnergizedWarpCore(SpaceStationObject station) {
+		for(HashedBlockPosition vec : station.getWarpCoreLocations()) {
+			TileEntity tile = world.getTileEntity(vec.getBlockPos());
+			if(tile instanceof TileWarpCore && ((TileWarpCore)tile).hasWarpEnergy())
+				return (TileWarpCore)tile;
+		}
+		return null;
 	}
 
 	@Override
