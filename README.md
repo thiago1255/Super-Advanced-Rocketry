@@ -12,8 +12,11 @@ Intended to make some features (some already suggested including):
 	- [x] Remove hability to rocket to go outside planet-station-moon
 	- [x] Some other cleanups
 - Some recipe changes, fixes, changes, art, etc
+- [ ] Biome scanner rework
+	- [x] Make it omnidirectional
+	- [ ] Map biomes (need camera ?)
+	- [ ] Require energy
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
-- [ ] Allow invert position of biome scanner
 - [ ] CAMERA
 	- [ ] Add use
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
@@ -41,7 +44,6 @@ Intended to make some features (some already suggested including):
 	- [ ] Giant version
 	- [ ] 3x3 version
 	- [ ] In-game guide
-- [ ] More uses to biome detector: map biomes
 - [ ] Option to use blackholes to go to THE END
 	- [ ] Possibly simply use ender eye on warp core near blackhole (?)
 	- [ ] Dragon egg required to exit (?)

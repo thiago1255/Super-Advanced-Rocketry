@@ -69,8 +69,8 @@ public class TileBiomeScanner extends TileMultiPowerConsumer {
 	}
 
 	private static Object[][][] swapYZ(Object[][][] s) {
-		Object[][][] r = new Object[s[0].length][s.lenght][];
-		for(int y = 0; y < s.lenght; y++)
+		Object[][][] r = new Object[s[0].length][s.length][];
+		for(int y = 0; y < s.length; y++)
 			for(int z = 0; z < s[0].length; z++)
 				r[z][y] = s[y][z];
 		return r;
@@ -109,14 +109,11 @@ public class TileBiomeScanner extends TileMultiPowerConsumer {
 
 	@Override
 	protected boolean completeStructure(IBlockState state) {
-		int last = variant, tried = 0;
-		for(variant = 0; variant < 3; variant++) {
-			if(!isMotor(world.getBlockState(pos.offset(dishDirection(state))).getBlock())) continue;
-			tried++;
-			if(super.completeStructure(state)) return true;
-		}
+		int last = variant;
+		for(variant = 0; variant < 3; variant++)
+			if(isMotor(world.getBlockState(pos.offset(dishDirection(state))).getBlock()) && super.completeStructure(state)) return true;
 		variant = last;
-		return tried == 0 && super.completeStructure(state);
+		return false;
 	}
 
 	@Override

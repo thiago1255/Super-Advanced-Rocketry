@@ -34,9 +34,9 @@ public class RenderBiomeScanner extends TileEntitySpecialRenderer {
 
 		GL11.glPushMatrix();
 
-		switch(multiBlockTile.getVariant() {
+		switch(multiBlockTile.getVariant()) {
 			case 1:
-				GL11.glTranslated(x + .5, y + 1, z + 5);
+				GL11.glTranslated(x + .5, y + 1, z + .5);
 				GL11.glRotatef(180, 1, 0, 0);
 				break;
 			case 2:
@@ -46,7 +46,7 @@ public class RenderBiomeScanner extends TileEntitySpecialRenderer {
 				GL11.glRotatef(90, 1, 0, 0);
 				break;
 			default:
-				GL11.glTranslated(x + .5, y, z + 5);
+				GL11.glTranslated(x + .5, y, z + .5);
 		}
 		GL11.glTranslated(-.5, 0, .5);
 
