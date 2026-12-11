@@ -2,6 +2,8 @@ package zmaster587.advancedRocketry.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.properties.PropertyEnum;
+import net.minecraft.block.state.BlockStateContainer
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -19,6 +21,7 @@ import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.AdvancedRocketryBlocks;
+import zmaster587.advancedRocketry.block.BlockOxidizerFuelTank.TankStates;
 import zmaster587.advancedRocketry.item.ItemBlockFluidTank;
 import zmaster587.advancedRocketry.tile.TileFluidTank;
 import zmaster587.libVulpes.LibVulpes;
@@ -35,11 +38,32 @@ import java.util.List;
 
 public class BlockPressurizedFluidTank extends Block {
 
+	public final static PropertyEnum<TankStates> TANKSTATES = PropertyEnum.create("tankstates", TankStates.class);
 	private static final AxisAlignedBB bb = new AxisAlignedBB(.0625, 0, 0.0625, 0.9375, 1, 0.9375);
-	
+
 	public BlockPressurizedFluidTank(Material material) {
 		super(material);
 		isBlockContainer = true;
+		setDefaultState(getDefaultState().withProperty(TANKSTATES, TankStates.MIDDLE));
+	}
+
+	@Override
+	@Nonnull
+	protected BlockStateContainer createBlockState() {
+		return new BlockStateContainer(this, TANKSTATES);
+	}
+
+	@Override
+	public int getMetaFromState(IBlockState state) {
+		return 0;
+	}
+
+	@Override
+	@Nonnull
+	public IBlockState getActualState(@Nonnull IBlockState state, IBlockAcess world, BlockPos pos) {
+		boolean up = world.getBlockState(pos.up()).getBlock() == this, down = world.getBlockState(pos.down()).getBlock() == this;
+		if(up == down) return state.withProperty(TANKSTATES, TankStates.MIDDLE);
+		return state.withProperty(TANKSTATES, up ? TankStates.BOTTOM : TankStates.TOP);
 	}
 
 	@Override
