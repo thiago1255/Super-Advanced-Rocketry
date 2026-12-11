@@ -3,7 +3,7 @@ package zmaster587.advancedRocketry.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyEnum;
-import net.minecraft.block.state.BlockStateContainer
+import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -60,7 +60,7 @@ public class BlockPressurizedFluidTank extends Block {
 
 	@Override
 	@Nonnull
-	public IBlockState getActualState(@Nonnull IBlockState state, IBlockAcess world, BlockPos pos) {
+	public IBlockState getActualState(@Nonnull IBlockState state, IBlockAccess world, BlockPos pos) {
 		boolean up = world.getBlockState(pos.up()).getBlock() == this, down = world.getBlockState(pos.down()).getBlock() == this;
 		if(up == down) return state.withProperty(TANKSTATES, TankStates.MIDDLE);
 		return state.withProperty(TANKSTATES, up ? TankStates.BOTTOM : TankStates.TOP);

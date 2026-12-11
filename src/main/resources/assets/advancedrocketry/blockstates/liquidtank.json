@@ -1,13 +1,11 @@
 {"forge_marker": 1,
 "defaults": {
-	"textures": {},
+	"textures": {"#None": "advancedrocketry:textures/models/tankk"},
 	"model": "advancedrocketry:models/middletank.obj",
 	"transform": "forge:default-block"},
 "variants": {
 	"tankstates=top": {"model": "advancedrocketry:models/toptank.obj"},
 	"tankstates=middle": {"model": "advancedrocketry:models/middletank.obj"},
 	"tankstates=bottom": {"model": "advancedrocketry:models/bottomtank.obj"},
-	"inventory": {
-		"model": "advancedrocketry:models/middletank.obj",
-		"textures": {"layer0": "advancedrocketry:textures/models/tankk"}
-}}}
+	"inventory": {"model": "advancedrocketry:models/middletank.obj"}
+}}
