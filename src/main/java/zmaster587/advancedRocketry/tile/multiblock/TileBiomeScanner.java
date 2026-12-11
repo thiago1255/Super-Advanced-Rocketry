@@ -113,7 +113,7 @@ public class TileBiomeScanner extends TileMultiPowerConsumer {
 		for(variant = 0; variant < 3; variant++)
 			if(isMotor(world.getBlockState(pos.offset(dishDirection(state))).getBlock()) && super.completeStructure(state)) return true;
 		variant = last;
-		return false;
+		return super.completeStructure(state);
 	}
 
 	@Override
@@ -136,7 +136,7 @@ public class TileBiomeScanner extends TileMultiPowerConsumer {
 			list.add(new ModuleImage(24, 14, zmaster587.advancedRocketry.inventory.TextureResources.earthCandyIcon));
 
 			ISpaceObject spaceObject = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
-			if(clearView() && SpaceObjectManager.WARPDIMID != spaceObject.getOrbitingPlanetId()) {
+			if(spaceObject != null && clearView() && SpaceObjectManager.WARPDIMID != spaceObject.getOrbitingPlanetId()) {
 
 				DimensionProperties properties = DimensionManager.getInstance().getDimensionProperties(spaceObject.getOrbitingPlanetId());
 				List<ModuleBase> list2 = new LinkedList<>();

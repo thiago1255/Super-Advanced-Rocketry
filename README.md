@@ -21,10 +21,10 @@ Intended to make some features (some already suggested including):
 	- [ ] Add use
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
 - [ ] Add multiblocks on space stations to replace sattelites
-	- [ ] Square radar like MIR's (need link on ore scanner orbiting body)
-	- [ ] 3x2x3 Optical sensor (distance data)
-	- [ ] Golden hexagonal thing like James Webb's (composition data)
-	- [ ] A ball like detector (mass data)
+	- [ ] ore radar (need link on ore scanner orbiting body)
+	- [ ] distance data
+	- [ ] composition data
+	- [ ] mass data
 - [ ] Add a way to capture meteors on space stations instead of mining missions
 - [ ] Gas collection probe on space station
 - [ ] Antennas to exchange data
