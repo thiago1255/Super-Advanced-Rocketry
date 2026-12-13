@@ -1,6 +1,6 @@
 {"forge_marker": 1,
 "defaults": {
-	"textures": {"#None": "advancedrocketry:textures/models/tankb"},
+	"textures": {"#None": "advancedrocketry:models/tankb"},
 	"model": "advancedrocketry:models/middletank.obj",
 	"transform": "forge:default-block"},
 "variants": {
