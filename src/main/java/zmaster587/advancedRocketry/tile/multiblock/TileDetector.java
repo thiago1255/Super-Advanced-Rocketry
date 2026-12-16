@@ -21,6 +21,7 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 	protected abstract DataType getDataType();
 	protected abstract EnumFacing getViewDirection();
 	protected abstract int getViewStart();
+	protected abstract int getPowerPerTick();
 
 	//for the render
 	public boolean isActive() { return active; }
@@ -73,10 +74,11 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 
 	@Override
 	protected boolean completeStructure(IBlockState state) {
-		boolean complete = super.completeStructure(state);
-		completionTime = getInterval();
+		if(!super.completeStructure(state)) return false;
+		completionTime = Math.max(1, getInterval());
+		powerPerTick = getPowerPerTick();
 		currentTime = 0;
-		return complete;
+		return true;
 	}
 
 	@Override
@@ -105,8 +107,7 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 
 	@Override
 	public void update() {
+		if(!world.isRemote && active && (!isRunning() || !hasEnergy(requiredPowerPerTick()))) setActive(false);
 		super.update();
-		if(world.isRemote || !active) return;
-		if(!isRunning() || !hasEnergy(requiredPowerPerTick())) setActive(false);
 	}
 }
