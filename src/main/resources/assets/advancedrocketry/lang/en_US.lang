@@ -93,6 +93,7 @@ tile.rfOutput.name=Redstone Flux Output Plug
 tile.suitWorkStation.name=Suit Workstation
 tile.orientationControl.name=Orientation Controller
 tile.biomeScanner.name=Biome Scanner
+tile.opticalSensor.name=Optical Detector
 tile.pressurizedTank.name=Pressurized Tank
 tile.circleLight.name=Station Light
 tile.energyPipe.name=Energy Pipe(Deprecated)

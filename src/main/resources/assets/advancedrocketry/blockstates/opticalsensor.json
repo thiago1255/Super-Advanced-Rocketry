@@ -1,0 +1,19 @@
+{"forge_marker": 1,
+"defaults": {
+	"transform": "forge:default-block",
+	"model": "minecraft:orientable",
+	"textures": {
+		"front": "advancedrocketry:blocks/machine_optical",
+		"side": "libvulpes:blocks/machinegeneric",
+		"top": "libvulpes:blocks/machinegeneric"}},
+"variants": {
+	"facing=north,state=false": [{}],
+	"facing=south,state=false": { "model": "advancedrocketry:orientable", "y": 180 },
+	"facing=west,state=false":  { "model": "advancedrocketry:orientable", "y": 270 },
+	"facing=east,state=false":  { "model": "advancedrocketry:orientable", "y": 90 },
+	"facing=north,state=true": [{}],
+	"facing=south,state=true": { "model": "advancedrocketry:orientable", "y": 180 },
+	"facing=west,state=true":  { "model": "advancedrocketry:orientable", "y": 270 },
+	"facing=east,state=true":  { "model": "advancedrocketry:orientable", "y": 90 },
+	"inventory" : [{}]
+}}
