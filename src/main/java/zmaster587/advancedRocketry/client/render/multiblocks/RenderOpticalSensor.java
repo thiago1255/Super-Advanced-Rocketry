@@ -21,13 +21,13 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 	private static final ResourceLocation TEXTURE = new ResourceLocation("advancedrocketry:textures/models/detectors.png");
 	private static final ResourceLocation END_SKY = new ResourceLocation("textures/environment/end_sky.png");
 	private static final ResourceLocation END_PORTAL = new ResourceLocation("textures/entity/end_portal.png");
-	private static final GLStateManager.TexGen[] AXES = {GlStateManager.TexGen.S, GlStateManager.TexGen.T, GlStateManager.TexGen.R};
+	private static final GlStateManager.TexGen[] AXES = {GlStateManager.TexGen.S, GlStateManager.TexGen.T, GlStateManager.TexGen.R};
 	private static final FloatBuffer[] PLANES = {plane(1, 0, 0), plane(0, 1, 0), plane(0, 0, 1)};
 	private static final FloatBuffer MODELVIEW = GLAllocation.createDirectFloatBuffer(16), PROJECTION = GLAllocation.createDirectFloatBuffer(16);
 	private static final Random RANDOM = new Random();
 
 	private final FloatBuffer matrix = GLAllocation.createDirectFloatBuffer(16);
-	private final WaveFrontObject sensor = load("opticalsensor"), lens = load("opticallens");
+	private final WavefrontObject sensor = load("opticalsensor"), lens = load("opticallens");
 	private final float scale = scale(sensor);
 
 	private static FloatBuffer plane(float x, float y, float z) {
@@ -36,7 +36,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		return buffer;
 	}
 
-	private static WaveFrontObject load(String name) {
+	private static WavefrontObject load(String name) {
 		try {
 			return new WavefrontObject(new ResourceLocation("advancedrocketry:models/" + name + ".obj"));
 		} catch (ModelFormatException e) {
@@ -55,14 +55,14 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 
 	static float[] modelMatrix(int variant, int fx, int fz, double x, double y, double z, float s) {
 		float yx = 0, yy = 1, yz = 0, zx = -fx, zy = 0, zz = -fz;
-		double ox = x + .5 - fx, oy = y + 1, oz = z + .5 - fz;
+		double ox = x + .5 - fx, oy = y, oz = z + .5 - fz;
 		if(variant == 1) {
 			yy = -1;
-			oy = y;
+			oy = y + 1;
 		} else if(variant == 2) {
 			yx = -fx; yy = 0; yz = -fz;
 			zx = 0; zy = 1; zz = 0;
-			ox = x + .5 - .5 * fx; oy = y + 1.5; oz = z + .5 - .5 * fz;
+			ox = x + .5 + .5 * fx; oy = y + 1.5; oz = z + .5 + .5 * fz;
 		}
 		return new float[]{-fz * s, 0, fx * s, 0, yx * s, yy * s, yz * s, 0, zx * s, zy * s, zz * s, 0, (float) ox, (float) oy, (float) oz, 1};
 	}
@@ -77,7 +77,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 
 		EnumFacing front = RotatableBlock.getFront(tile.getWorld().getBlockState(tile.getPos()));
 		matrix.clear();
-		matrix.put(modelMatrix(tile.getvariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z, scale)).flip();
+		matrix.put(modelMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z, scale)).flip();
 
 		GlStateManager.enableRescaleNormal();
 		if(tile.getVariant() != 0) GL11.glFrontFace(GL11.GL_CW);
@@ -118,6 +118,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		RANDOM.setSeed(31100L);
 		int passes = passes(distanceSq);
 		for(int j = 0; j < passes; j++) {
+			bindTexture(j == 0 ? END_SKY : END_PORTAL);
 			float f1 = j == 0 ? .15f : 2f / (18 - j);
 			if(j == 0) {
 				GlStateManager.enableBlend();

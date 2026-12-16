@@ -18,7 +18,7 @@ public class TileOpticalSensor extends TileDetector {
 			{Blocks.DAYLIGHT_DETECTOR, 		AdvancedRocketryBlocks.blockLens,	Blocks.DAYLIGHT_DETECTOR},
 			{AdvancedRocketryBlocks.blockLens, Blocks.DAYLIGHT_DETECTOR, AdvancedRocketryBlocks.blockLens}}
 		,{	{LibVulpesBlocks.blockStructureBlock, 'c', LibVulpesBlocks.blockStructureBlock},
-			{'P',					LibVulpesBlocks.blockStructureBlock					'D'},
+			{'P',					LibVulpesBlocks.blockStructureBlock,				'D'},
 			{LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock}}
 	};
 
@@ -41,7 +41,7 @@ public class TileOpticalSensor extends TileDetector {
 	protected DataType getDataType() { return DataType.DISTANCE; }
 
 	@Override
-	public boolean shouldHideBlock(World world, BlockPos pos, IBlockState state) { return pos.equals(this.pos); }
+	public boolean shouldHideBlock(World world, BlockPos pos, IBlockState state) { return true; }
 
 	@Override
 	@Nonnull

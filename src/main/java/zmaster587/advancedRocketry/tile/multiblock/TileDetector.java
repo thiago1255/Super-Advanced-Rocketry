@@ -42,7 +42,7 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 		return r;
 	}
 
-	private static Object[][][] flipYZ(Object[][][] s) {
+	private static Object[][][] swapYZ(Object[][][] s) {
 		Object[][][] r = new Object[s[0].length][s.length][];
 		for(int y = 0; y < s.length; y++)
 			for(int z = 0; z < s[0].length; z++)
@@ -58,7 +58,8 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 
 	protected int getViewStart() { return 2; }
 
-	private static Object[][][] getStructure() {
+	@Override
+	public Object[][][] getStructure() {
 		return STRUCTURES.computeIfAbsent(getClass(), c -> {
 			Object[][][] base = getBaseStructure(), down = flipY(base);
 			return new Object[][][][]{base, down, flipY(swapYZ(down))};
@@ -126,7 +127,7 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 	protected boolean completeStructure(IBlockState state) {
 		powerPerTick = getPowerPerTick();
 		boolean complete = detectVariant(state);
-		completionTime = getInterval();
+		completionTime = Math.max(1, getInterval());
 		currentTime = 0;
 		return complete;
 	}
