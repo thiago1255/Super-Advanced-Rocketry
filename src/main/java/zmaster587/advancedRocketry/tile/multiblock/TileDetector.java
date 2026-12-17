@@ -8,6 +8,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.DataStorage.DataType;
+import zmaster587.advancedRocketry.api.stations.ISpaceObject;
 import zmaster587.advancedRocketry.stations.SpaceObjectManager;
 import zmaster587.advancedRocketry.tile.hatch.TileDataBus;
 import zmaster587.libVulpes.tile.multiblock.TileMultiPowerConsumer;
@@ -73,6 +74,12 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 			SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos) != null;
 	}
 
+	protected boolean stationCondition() {
+		ISpaceObject station = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
+		if(station == null) return false;
+		return station.getDeltaRotation(EnumFacing.EAST) != 0 || station.getDeltaRotation(EnumFacing.UP) != 0;
+	}
+
 	protected boolean clearView() {
 		EnumFacing dir = getViewDirection();
 		BlockPos.MutableBlockPos check = new BlockPos.MutableBlockPos(pos.offset(dir, getViewStart()));
@@ -84,7 +91,7 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 	}
 
 	protected boolean doProduce() {
-		return inStation() && clearView();
+		return inStation() && stationCondition() && clearView();
 	}
 
 	protected void produceData() {

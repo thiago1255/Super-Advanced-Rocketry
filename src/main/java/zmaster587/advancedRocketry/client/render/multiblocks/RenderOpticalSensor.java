@@ -29,6 +29,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 	private final FloatBuffer matrix = GLAllocation.createDirectFloatBuffer(16);
 	private final WavefrontObject sensor = load("opticalsensor"), lens = load("opticallens");
 	private final float scale = scale(sensor);
+	private int sensorList, lensList;
 
 	private static FloatBuffer plane(float x, float y, float z) {
 		FloatBuffer buffer = GLAllocation.createDirectFloatBuffer(4);
@@ -53,7 +54,15 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		return max > 8 ? 1f / 16f : 1f;
 	}
 
-	static float[] modelMatrix(int variant, int fx, int fz, double x, double y, double z, float s) {
+	private static int compile(WavefrontObject model) {
+		int list = GLAllocation.generateDisplayLists(1);
+		GL11.glNewList(list, GL11.GL_COMPILE);
+		model.renderAll();
+		GL11.glEndList();
+		return list;
+	}
+
+	private void fillMatrix(int variant, int fx, int fz, double x, double y, double z, float s) {
 		float yx = 0, yy = 1, yz = 0, zx = -fx, zy = 0, zz = -fz;
 		double ox = x + .5 - fx, oy = y, oz = z + .5 - fz;
 		if(variant == 1) {
@@ -64,11 +73,12 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 			zx = 0; zy = 1; zz = 0;
 			ox = x + .5 + .5 * fx; oy = y + 1.5; oz = z + .5 + .5 * fz;
 		}
-		return new float[]{-fz * s, 0, fx * s, 0, yx * s, yy * s, yz * s, 0, zx * s, zy * s, zz * s, 0, (float) ox, (float) oy, (float) oz, 1};
+		matrix.clear();
+		matrix.put(-fz * s).put(0).put(fx * s).put(0).put(yx * s).put(yy * s).put(yz * s).put(0).put(zx * s).put(zy * s).put(zz * s).put(0).put((float)ox).put((float)oy).put((float)oz).put(1).flip();
 	}
 
 	private static int passes(double d) {
-		return d > 36864 ? 1 : d > 25600 ? 3 : d > 16384 ? 5 : d > 9216 ? 7 : d > 4096 ? 9 : d > 1024 ? 11 : d > 576 ? 13 : d > 256 ? 14 : 15;
+		return d > 2304 ? 3 : d > 1024 ? 6 : d > 256 ? 10 : 15;
 	}
 
 	@Override
@@ -76,15 +86,18 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		if(!tile.canRender() || sensor == null) return;
 
 		EnumFacing front = RotatableBlock.getFront(tile.getWorld().getBlockState(tile.getPos()));
-		matrix.clear();
-		matrix.put(modelMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z, scale)).flip();
+		fillMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z, scale);
+		if(sensorList == 0) {
+			sensorList = compile(sensor);
+			lensList = lens == null ? 0 : compile(lens);
+		}
 
 		GlStateManager.enableRescaleNormal();
 		if(tile.getVariant() != 0) GL11.glFrontFace(GL11.GL_CW);
 
 		bindTexture(TEXTURE);
-		drawModel(sensor);
-		if(lens != null) {
+		drawList(sensor);
+		if(lensList != 0) {
 			GlStateManager.disableLighting();
 			GlStateManager.disableCull();
 			if(tile.isActive()) renderPortal(x * x + y * y + z * z);
@@ -98,17 +111,17 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		GlStateManager.disableRescaleNormal();
 	}
 
-	private void drawModel(WavefrontObject model) {
+	private void drawList(int list) {
 		GlStateManager.pushMatrix();
 		GlStateManager.multMatrix(matrix);
-		model.renderAll();
+		GL11.glCallList(list);
 		GlStateManager.popMatrix();
 	}
 
 	private void renderBlack() {
 		GlStateManager.disableTexture2D();
 		GlStateManager.color(0, 0, 0, 1);
-		drawModel(lens);
+		drawList(lensList);
 		GlStateManager.enableTexture2D();
 	}
 
@@ -147,7 +160,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 			GlStateManager.matrixMode(5888);
 
 			GlStateManager.color((RANDOM.nextFloat() * .5f + .1f) * f1, (RANDOM.nextFloat() * .5f + .4f) * f1, (RANDOM.nextFloat() * .5f + .5f) * f1, 1f);
-			drawModel(lens);
+			drawList(lensList);
 
 			GlStateManager.matrixMode(5890);
 			GlStateManager.popMatrix();

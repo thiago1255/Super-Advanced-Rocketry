@@ -22,6 +22,8 @@ public class TileOpticalSensor extends TileDetector {
 			{LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock}}
 	};
 
+	private AxisAlignedBB box;
+
 	@Override
 	protected Object[][][] getBaseStructure() { return structure; }
 
@@ -45,7 +47,10 @@ public class TileOpticalSensor extends TileDetector {
 
 	@Override
 	@Nonnull
-	public AxisAlignedBB getRenderBoundingBox() { return new AxisAlignedBB(pos.add(-4, -4, -4), pos.add(5, 5, 5)); }
+	public AxisAlignedBB getRenderBoundingBox() {
+		if(box == null) box = new AxisAlignedBB(pos.add(-4, -4, -4), pos.add(5, 5, 5));
+		return box;
+	}
 
 	@Override
 	public String getMachineName() { return AdvancedRocketryBlocks.blockOpticalSensor.getLocalizedName(); }
