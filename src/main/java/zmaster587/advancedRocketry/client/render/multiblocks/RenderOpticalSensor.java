@@ -96,7 +96,7 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 		if(tile.getVariant() != 0) GL11.glFrontFace(GL11.GL_CW);
 
 		bindTexture(TEXTURE);
-		drawList(sensor);
+		drawList(sensorList);
 		if(lensList != 0) {
 			GlStateManager.disableLighting();
 			GlStateManager.disableCull();

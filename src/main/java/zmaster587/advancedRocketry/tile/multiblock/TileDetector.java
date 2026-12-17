@@ -74,10 +74,15 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 			SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos) != null;
 	}
 
+	private static final double VIEW_COS = Math.cos(Math.toRadians(36));
+
 	protected boolean stationCondition() {
 		ISpaceObject station = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
 		if(station == null) return false;
-		return station.getDeltaRotation(EnumFacing.EAST) != 0 || station.getDeltaRotation(EnumFacing.UP) != 0;
+		int vy = getViewDirection().getFrontOffsetY();
+		if(station.getDeltaRotation(vy == 0 ? EnumFacing.UP : EnumFacing.EAST) == 0) return false;
+		double e = Math.toRadians(station.getRotation(EnumFacing.EAST) * 360);
+		return (1 - Math.abs(vy)) * Math.abs(Math.sin(e)) - vy * Math.cos(e) < VIEW_COS;
 	}
 
 	protected boolean clearView() {
