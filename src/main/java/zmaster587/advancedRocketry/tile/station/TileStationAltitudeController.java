@@ -104,9 +104,9 @@ public class TileStationAltitudeController extends TileEntity implements IModula
 
 				if(spaceObject != null) {
 					if (redstoneControl.getState() == RedstoneState.ON)
-					    ((SpaceStationObject) spaceObject).targetOrbitalDistance = Math.max((world.getStrongPower(pos) * 13) + 4, 190);
+					    ((SpaceStationObject) spaceObject).targetOrbitalDistance = Math.min((world.getStrongPower(pos) * 13) + 4, 190);
 					else if (redstoneControl.getState() == RedstoneState.INVERTED)
-						((SpaceStationObject) spaceObject).targetOrbitalDistance = Math.max(Math.abs(15 - world.getStrongPower(pos)) * 13 + 4, 190);
+						((SpaceStationObject) spaceObject).targetOrbitalDistance = Math.min(Math.abs(15 - world.getStrongPower(pos)) * 13 + 4, 190);
 
 					progress = ((SpaceStationObject) spaceObject).targetOrbitalDistance;
 

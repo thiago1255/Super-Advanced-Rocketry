@@ -314,11 +314,13 @@ public class RenderSpaceSky extends RenderPlanetarySky {
 		ISpaceObject spaceObject = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(mc.player.getPosition());
 		if(spaceObject != null) {
 			GL11.glRotated(spaceObject.getRotation(EnumFacing.UP)*360, 0, 1, 0);
-			GL11.glRotated(spaceObject.getRotation(EnumFacing.EAST)*360, 1, 0, 0);
+			GL11.glRotated(spaceObject.getRotation(EnumFacing.EAST)*360, 0, 0, -1);
 		}
 		//GL11.glRotated(360, spaceObject.getRotation(EnumFacing.EAST), spaceObject.getRotation(EnumFacing.UP), spaceObject.getRotation(EnumFacing.NORTH));
-
 	}
+
+	@Override
+	protected void rotateAroundAntiAxis() {}
 
 	@Override
 	protected ResourceLocation getTextureForPlanet(DimensionProperties properties) {
