@@ -64,14 +64,14 @@ public class RenderOpticalSensor extends TileEntitySpecialRenderer<TileOpticalSe
 
 	private void fillMatrix(int variant, int fx, int fz, double x, double y, double z, float s) {
 		float yx = 0, yy = 1, yz = 0, zx = -fx, zy = 0, zz = -fz;
-		double ox = x + .5 - fx, oy = y, oz = z + .5 - fz;
+		double ox = x + .5, oy = y, oz = z + .5;
 		if(variant == 1) {
 			yy = -1;
 			oy = y + 1;
 		} else if(variant == 2) {
 			yx = -fx; yy = 0; yz = -fz;
 			zx = 0; zy = 1; zz = 0;
-			ox = x + .5 + .5 * fx; oy = y + 1.5; oz = z + .5 + .5 * fz;
+			ox = x + .5 + .5 * fx; oy = y + .5; oz = z + .5 + .5 * fz;
 		}
 		matrix.clear();
 		matrix.put(-fz * s).put(0).put(fx * s).put(0).put(yx * s).put(yy * s).put(yz * s).put(0).put(zx * s).put(zy * s).put(zz * s).put(0).put((float)ox).put((float)oy).put((float)oz).put(1).flip();

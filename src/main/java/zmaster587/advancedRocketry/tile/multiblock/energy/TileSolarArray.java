@@ -59,6 +59,7 @@ public class TileSolarArray extends TileMultiPowerProducer implements ITickable 
 	boolean initialCheck;
 	int powerMadeLastTick, prevPowerMadeLastTick;
 	int numPanels;
+	BlockPos viewPos;
 	ModuleText textModule;
 	public TileSolarArray() {
 		textModule = new ModuleText(40, 20, LibVulpes.proxy.getLocalizedString("msg.microwaverec.notgenerating"), 0x2b2b2b);
@@ -101,13 +102,16 @@ public class TileSolarArray extends TileMultiPowerProducer implements ITickable 
 
 		//Panel-checker iterator
 		numPanels = 0;
+		viewPos = null;
 		for(int y = 0; y < structure.length; ++y) {
 			for(int z = 0; z < structure[0].length; ++z) {
 				for(int x = 0; x < structure[0][0].length; ++x) {
 					int globalX = this.pos.getX() + (x - offset.x) * front.getFrontOffsetZ() - (z - offset.z) * front.getFrontOffsetX();
 					int globalY = this.pos.getY() - y + offset.y;
 					int globalZ = this.pos.getZ() - (x - offset.x) * front.getFrontOffsetX() - (z - offset.z) * front.getFrontOffsetZ();
-					if (world.getBlockState(new BlockPos(globalX, globalY, globalZ)).getBlock() == AdvancedRocketryBlocks.blockSolarArrayPanel) {
+					BlockPos panelPos = new BlockPos(globalX, globalY, globalZ);
+					if (world.getBlockState(panelPos).getBlock() == AdvancedRocketryBlocks.blockSolarArrayPanel) {
+						if (viewPos == null) viewPos = panelPos;
 						numPanels++;
 					}
 				}
@@ -136,7 +140,7 @@ public class TileSolarArray extends TileMultiPowerProducer implements ITickable 
 			DimensionProperties properties =DimensionManager.getInstance().getDimensionProperties(world.provider.getDimension());
 			double insolationPowerMultiplier = (world.provider.getDimension() == ARConfiguration.getCurrentConfig().spaceDimId) ? SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(this.pos).getInsolationMultiplier() : properties.getPeakInsolationMultiplier();
 			int energyRecieved = 0;
-			if(enabled && ((world.isDaytime()  && world.canBlockSeeSky(this.pos.up())) || (world.provider.getDimension() == ARConfiguration.getCurrentConfig().spaceDimId && world.canBlockSeeSky(this.pos.down())))) {
+			if(enabled && viewPos != null && ((world.isDaytime()  && world.canBlockSeeSky(viewPos.up())) || (world.provider.getDimension() == ARConfiguration.getCurrentConfig().spaceDimId && world.canBlockSeeSky(viewPos.down())))) {
 				//Multiplied by two for 520W = 1 RF/t becoming 2 RF/t @ 100% efficiency, and by insolation mult for solar stuff
 				//Slight adjustment to make Earth 0.9995 into a 1.0
 				energyRecieved = (int) (numPanels * 1.0005d * 2 * insolationPowerMultiplier);

@@ -17,8 +17,8 @@ public class TileOpticalSensor extends TileDetector {
 		{	{AdvancedRocketryBlocks.blockLens, Blocks.DAYLIGHT_DETECTOR, AdvancedRocketryBlocks.blockLens},
 			{Blocks.DAYLIGHT_DETECTOR, 		AdvancedRocketryBlocks.blockLens,	Blocks.DAYLIGHT_DETECTOR},
 			{AdvancedRocketryBlocks.blockLens, Blocks.DAYLIGHT_DETECTOR, AdvancedRocketryBlocks.blockLens}}
-		,{	{LibVulpesBlocks.blockStructureBlock, 'c', LibVulpesBlocks.blockStructureBlock},
-			{'P',					LibVulpesBlocks.blockStructureBlock,				'D'},
+		,{	{LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock},
+			{'P',													'c',												'D'},
 			{LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock, LibVulpesBlocks.blockStructureBlock}}
 	};
 
@@ -28,7 +28,7 @@ public class TileOpticalSensor extends TileDetector {
 	protected Object[][][] getBaseStructure() { return structure; }
 
 	@Override
-	protected Block getViewBlock() { return Blocks.DAYLIGHT_DETECTOR; }
+	protected Block getViewBlock() { return AdvancedRocketryBlocks.blockLens; }
 
 	@Override
 	protected int getInterval() { return 100; }
