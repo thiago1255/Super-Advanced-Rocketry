@@ -66,6 +66,8 @@ public class AdvancedRocketryBlocks {
 	public static Block blockLoader;
 	public static Block blockBiomeScanner;
 	public static Block blockOpticalSensor;
+	public static Block blockCompositionDetector;
+	public static Block blockMassDetector;
 	public static Block blockPressureTank;
 	public static Block blockNitrogenFluid;
 	public static Block blockCircleLight;

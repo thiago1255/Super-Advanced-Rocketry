@@ -6,66 +6,31 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.DataStorage.DataType;
 import zmaster587.advancedRocketry.api.stations.ISpaceObject;
 import zmaster587.advancedRocketry.stations.SpaceObjectManager;
 import zmaster587.advancedRocketry.tile.hatch.TileDataBus;
-import zmaster587.libVulpes.tile.multiblock.TileMultiPowerConsumer;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
-public abstract class TileDetector extends TileMultiPowerConsumer {
-
-	private static final Map<Class<?>, Object[][][][]> STRUCTURES = new ConcurrentHashMap<>();
-
+public abstract class TileDetector extends TileAnySideConsumer {
 	private TileDataBus bus;
 	private boolean active;
-	private int variant; // 0 above, 1 below, 2 behind
 
 	protected abstract int getInterval();
 	protected abstract int getDataAmount();
 	protected abstract DataType getDataType();
 	protected abstract int getPowerPerTick();
 	protected abstract Block getViewBlock();
-	protected abstract Object[][][] getBaseStructure();
 
 	//for the render
 	public boolean isActive() { return active; }
 
-	public int getVariant() { return variant; }
-
-	private static Object[][][] flipY(Object[][][] s) {
-		Object[][][] r = new Object[s.length][][];
-		for(int y = 0; y < s.length; y++)
-			r[y] = s[s.length - 1 - y];
-		return r;
-	}
-
-	private static Object[][][] swapYZ(Object[][][] s) {
-		Object[][][] r = new Object[s[0].length][s.length][];
-		for(int y = 0; y < s.length; y++)
-			for(int z = 0; z < s[0].length; z++)
-				r[z][y] = s[y][z];
-		return r;
-	}
-
-	protected EnumFacing getViewDirection() {
-		if(variant == 0) return EnumFacing.UP;
-		if(variant == 1) return EnumFacing.DOWN;
-		return getFrontDirection(world.getBlockState(pos)).getOpposite();
-	}
-
-	protected int getViewStart() { return 2; }
+	@Override
+	protected boolean isViewBlock(Block block) { return block == getViewBlock(); }
 
 	@Override
-	public Object[][][] getStructure() {
-		return STRUCTURES.computeIfAbsent(getClass(), c -> {
-			Object[][][] base = getBaseStructure(), down = flipY(base);
-			return new Object[][][][]{base, down, flipY(swapYZ(down))};
-		})[variant];
-	}
+	public boolean shouldHideBlock(World world, BlockPos pos, IBlockState state) { return true; }
 
 	protected boolean inStation() {
 		return
@@ -83,16 +48,6 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 		if(station.getDeltaRotation(vy == 0 ? EnumFacing.UP : EnumFacing.EAST) == 0) return false;
 		double e = Math.toRadians(station.getRotation(EnumFacing.EAST) * 360);
 		return (1 - Math.abs(vy)) * Math.abs(Math.sin(e)) - vy * Math.cos(e) < VIEW_COS;
-	}
-
-	protected boolean clearView() {
-		EnumFacing dir = getViewDirection();
-		BlockPos.MutableBlockPos check = new BlockPos.MutableBlockPos(pos.offset(dir, getViewStart()));
-		for(int i = getViewStart(); i < 256; i++, check.move(dir)) {
-			if(check.getY() <= 0 || check.getY() >= 256 || !world.isBlockLoaded(check)) return true;
-			if(!world.isAirBlock(check)) return false;
-		}
-		return true;
 	}
 
 	protected boolean doProduce() {
@@ -124,21 +79,10 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 		return enabled && super.isRunning();
 	}
 
-	private boolean detectVariant(IBlockState state) {
-		int last = variant, guess = -1;
-		for(variant = 0; variant < 3; variant++) {
-			if(world.getBlockState(pos.offset(getViewDirection())).getBlock() != getViewBlock()) continue;
-			if(super.completeStructure(state)) return true;
-			if(guess < 0) guess = variant;
-		}
-		variant = guess < 0 ? last : guess;
-		return super.completeStructure(state);
-	}
-
 	@Override
 	protected boolean completeStructure(IBlockState state) {
 		powerPerTick = getPowerPerTick();
-		boolean complete = detectVariant(state);
+		boolean complete = super.completeStructure(state);
 		completionTime = Math.max(1, getInterval());
 		currentTime = 0;
 		return complete;
@@ -160,14 +104,12 @@ public abstract class TileDetector extends TileMultiPowerConsumer {
 	protected void writeNetworkData(NBTTagCompound nbt) {
 		super.writeNetworkData(nbt);
 		nbt.setBoolean("active", active);
-		nbt.setByte("variant", (byte) variant);
 	}
 
 	@Override
 	protected void readNetworkData(NBTTagCompound nbt) {
 		super.readNetworkData(nbt);
 		active = nbt.getBoolean("active");
-		variant = nbt.getByte("variant");
 	}
 
 	@Override

@@ -2,13 +2,8 @@ package zmaster587.advancedRocketry.tile.multiblock;
 
 import com.mojang.realmsclient.gui.ChatFormatting;
 import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeManager.BiomeEntry;
 import zmaster587.advancedRocketry.AdvancedRocketry;
@@ -23,110 +18,61 @@ import zmaster587.libVulpes.inventory.modules.ModuleBase;
 import zmaster587.libVulpes.inventory.modules.ModuleContainerPan;
 import zmaster587.libVulpes.inventory.modules.ModuleImage;
 import zmaster587.libVulpes.inventory.modules.ModuleText;
-import zmaster587.libVulpes.tile.multiblock.TileMultiPowerConsumer;
 
-import javax.annotation.Nonnull;
 import java.util.LinkedList;
 import java.util.List;
 
-public class TileBiomeScanner extends TileMultiPowerConsumer {
+public class TileBiomeScanner extends TileAnySideConsumer {
 
+	private static final Object A = Blocks.AIR, 
+		C = 'c',
+		L = "blockAluminum", 
+		M = LibVulpesBlocks.motors,
+		N = null,
+		R = Blocks.REDSTONE_BLOCK,
+		S = LibVulpesBlocks.blockStructureBlock,
+		T = AdvancedRocketryBlocks.blockStructureTower;
 	private static final Object[][][] structure = new Object[][][]{
 
-		{	{null, null, null, null, null}, 
-			{null, null, null, null, null},
-			{null, null, 'c', null, null},
-			{null, null, null, null, null},
-			{null, null, null, null, null}},
+		{	{ A, A, A, A, A },
+			{ A, A, A, A, A },
+			{ A, A, R, A, A },
+			{ A, A, A, A, A },
+			{ A, A, A, A, A }}
 
-			{	{null, null, null, null, null}, 
-				{null, null, null, null, null},
-				{null, null, LibVulpesBlocks.motors, null, null},
-				{null, null, null, null, null},
-				{null, null, null, null, null}},
+		,{	{ N, A, A, A, N },
+			{ A, A, T, A, A },
+			{ A, T, S, T, A },
+			{ A, A, T, A, A },
+			{ N, A, A, A, N }}
 
-				{	{null,"blockAluminum","blockAluminum","blockAluminum",null},
-					{"blockAluminum", "blockAluminum", AdvancedRocketryBlocks.blockStructureTower, "blockAluminum", "blockAluminum"},
-					{"blockAluminum", AdvancedRocketryBlocks.blockStructureTower, LibVulpesBlocks.blockStructureBlock, AdvancedRocketryBlocks.blockStructureTower, "blockAluminum"},
-					{"blockAluminum", "blockAluminum", AdvancedRocketryBlocks.blockStructureTower, "blockAluminum", "blockAluminum"},
-					{null,"blockAluminum","blockAluminum","blockAluminum",null}},
+		,{	{ N, N, N, N, N },
+			{ N, N, N, N, N },
+			{ N, N, M, N, N },
+			{ N, N, N, N, N },
+			{ N, N, N, N, N }}
 
-					{	{Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR}, 
-						{Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR},
-						{Blocks.AIR, Blocks.AIR, Blocks.REDSTONE_BLOCK, Blocks.AIR, Blocks.AIR},
-						{Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR},
-						{Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR, Blocks.AIR}}};
+		,{	{ N, N, N, N, N },
+			{ N, N, N, N, N },
+			{ N, N, C, N, N },
+			{ N, N, N, N, N },
+			{ N, N, N, N, N }}
 
-	private static final Object[][][] structureUp = flipY(structure), structureBack = swapYZ(structure);
+	};
 
-	private int variant; // 0 down, 1 up, 2 horizontal
+	@Override
+	protected Object[][][] getBaseStructure() { return structure; }
 
-	private static Object[][][] flipY(Object[][][] s) {
-		Object[][][] r = new Object[s.length][][];
-		for(int y = 0; y < s.length; y++)
-			r[y] = s[s.length - 1 - y];
-		return r;
-	}
-
-	private static Object[][][] swapYZ(Object[][][] s) {
-		Object[][][] r = new Object[s[0].length][s.length][];
-		for(int y = 0; y < s.length; y++)
-			for(int z = 0; z < s[0].length; z++)
-				r[z][y] = s[y][z];
-		return r;
-	}
-
-	private boolean isMotor(Block block) {
+	@Override
+	protected boolean isViewBlock(Block block) 
 		for(Block motor : LibVulpesBlocks.motors)
 			if(motor == block) return true;
 		return false;
 	}
 
-	public int getVariant() {
-		return variant;
-	}
-
-	private EnumFacing dishDirection(IBlockState state) {
-		if(variant == 1) return EnumFacing.UP;
-		if(variant == 2) return getFrontDirection(state).getOpposite();
-		return EnumFacing.DOWN;
-	}
-
-	private boolean clearView() {
-		EnumFacing dir = dishDirection(world.getBlockState(pos));
-		for(int i = 4; i < 256; i++) {
-			BlockPos check = pos.offset(dir, i);
-			if(check.getY() <= 0 || check.getY() >= 256) return true;
-			if(!world.isAirBlock(check)) return false;
-		}
-		return true;
-	}
-
 	@Override
-	public Object[][][] getStructure() {
-		return variant == 1 ? structureUp : variant == 2 ? structureBack : structure;
-	}
+	protected int getViewStart() { return 4; }
 
-	@Override
-	protected boolean completeStructure(IBlockState state) {
-		int last = variant;
-		for(variant = 0; variant < 3; variant++)
-			if(isMotor(world.getBlockState(pos.offset(dishDirection(state))).getBlock()) && super.completeStructure(state)) return true;
-		variant = last;
-		return super.completeStructure(state);
-	}
-
-	@Override
-	protected void writeNetworkData(NBTTagCompound nbt) {
-		super.writeNetworkData(nbt);
-		nbt.setByte("variant", (byte) variant);
-	}
-
-	@Override
-	protected void readNetworkData(NBTTagCompound nbt) {
-		super.readNetworkData(nbt);
-		variant = nbt.getByte("variant");
-	}
 
 	@Override
 	public List<ModuleBase> getModules(int ID, EntityPlayer player) {
@@ -170,12 +116,6 @@ public class TileBiomeScanner extends TileMultiPowerConsumer {
 		}
 
 		return list;
-	}
-
-	@Override
-	@Nonnull
-	public AxisAlignedBB getRenderBoundingBox() {
-		return new AxisAlignedBB(pos.add(-5,-5,-5),pos.add(5,5,5));
 	}
 
 	@Override

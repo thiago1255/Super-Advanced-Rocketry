@@ -365,6 +365,8 @@ public class AdvancedRocketry {
 		GameRegistry.registerTileEntity(TileRocketUnloader.class, "ARRocketUnloader");
 		GameRegistry.registerTileEntity(TileBiomeScanner.class, "ARBiomeScanner");
 		GameRegistry.registerTileEntity(TileOpticalSensor.class, "AROpticalSensor");
+		GameRegistry.registerTileEntity(TileCompositionDetector.class, "ARCompositionDetector");
+		GameRegistry.registerTileEntity(TileMassDetector.class, "ARMassDetector");
 		GameRegistry.registerTileEntity(TileLandingPad.class, "ARLandingPad");
 		GameRegistry.registerTileEntity(TileFluidTank.class, "ARFluidTank");
 		GameRegistry.registerTileEntity(TileRocketFluidUnloader.class, "ARFluidUnloader");
@@ -571,6 +573,8 @@ public class AdvancedRocketry {
 		AdvancedRocketryBlocks.blockBeacon = new BlockBeacon(TileBeacon.class,  GuiHandler.guiId.MODULAR.ordinal()).setCreativeTab(tabAdvRocketry).setUnlocalizedName("beacon").setHardness(3f);
 		AdvancedRocketryBlocks.blockBiomeScanner = new BlockMultiblockMachine(TileBiomeScanner.class,GuiHandler.guiId.MODULARNOINV.ordinal()).setUnlocalizedName("biomeScanner").setCreativeTab(tabAdvRocketry).setHardness(3f);
 		AdvancedRocketryBlocks.blockOpticalSensor = new BlockMultiblockMachine(TileOpticalSensor.class, GuiHandler.guiId.MODULAR.ordinal()).setUnlocalizedName("opticalSensor").setCreativeTab(tabAdvRocketry).setHardness(3f);
+		AdvancedRocketryBlocks.blockCompositionDetector = new BlockMultiblockMachine(TileCompositionDetector.class, GuiHandler.guiId.MODULAR.ordinal()).setUnlocalizedName("compositionDetector").setCreativeTab(tabAdvRocketry).setHardness(3f);
+		AdvancedRocketryBlocks.blockMassDetector = new BlockMultiblockMachine(TileMassDetector.class, GuiHandler.guiId.MODULAR.ordinal()).setUnlocalizedName("massDetector").setCreativeTab(tabAdvRocketry).setHardness(3f);
 		AdvancedRocketryBlocks.blockRailgun = new BlockMultiblockMachine(TileRailgun.class, GuiHandler.guiId.MODULAR.ordinal()).setUnlocalizedName("railgun").setCreativeTab(tabAdvRocketry).setHardness(3f);
 		AdvancedRocketryBlocks.blockSpaceElevatorController = new BlockMultiblockMachine(TileSpaceElevator.class,  GuiHandler.guiId.MODULAR.ordinal()).setCreativeTab(tabAdvRocketry).setUnlocalizedName("spaceElevatorController").setHardness(3f);
 		//Configurable stuff
@@ -726,6 +730,8 @@ public class AdvancedRocketry {
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockBeacon.setRegistryName("beacon"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockBiomeScanner.setRegistryName("biomeScanner"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockOpticalSensor.setRegistryName("opticalSensor"));
+		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockCompositionDetector.setRegistryName("compositionDetector"));
+		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockMassDetector.setRegistryName("massDetector"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockRailgun.setRegistryName("railgun"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockSpaceElevatorController.setRegistryName("spaceElevatorController"));
 		//Configurable stuff
@@ -954,6 +960,8 @@ public class AdvancedRocketry {
 		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileBeacon(), (BlockTile)AdvancedRocketryBlocks.blockBeacon);
 		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileBiomeScanner(), (BlockTile)AdvancedRocketryBlocks.blockBiomeScanner);
 		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileOpticalSensor(), (BlockTile)AdvancedRocketryBlocks.blockOpticalSensor);
+		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileCompositionDetector(), (BlockTile)AdvancedRocketryBlocks.blockCompositionDetector);
+		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileMassDetector(), (BlockTile)AdvancedRocketryBlocks.blockMassDetector);
 		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileRailgun(), (BlockTile)AdvancedRocketryBlocks.blockRailgun);
 		((ItemProjector)LibVulpesItems.itemHoloProjector).registerMachine(new TileSpaceElevator(), (BlockTile)AdvancedRocketryBlocks.blockSpaceElevatorController);
 		//Config-controlled machines
