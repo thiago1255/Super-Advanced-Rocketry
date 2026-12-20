@@ -69,13 +69,14 @@ public class RenderMultiModel<T extends TileAnySideConsumer> extends TileEntityS
 	}
 
 	private void fillMatrix(int variant, int fx, int fz, double x, double y, double z) {
-		float yx = 0, yy = variant == 1 ? -1 : 1, yz = 0, zx = -fx, zy = 0, zz = -fz;
+		float xx = -fz, xz = fx, yx = 0, yy = variant == 1 ? -1 : 1, yz = 0, zx = -fx, zy = 0, zz = -fz;
 		if(variant == 2) {
+			xx = fz; xz = -fx;
 			yx = -fx; yy = 0; yz = -fz;
 			zx = 0; zy = 1; zz = 0;
 		}
 		MATRIX.clear();
-		MATRIX.put(-fz).put(0).put(fx).put(0).put(yx).put(yy).put(yz).put(0).put(zx).put(zy).put(zz).put(0).put((float)(x + .5 + anchor * yx)).put((float)(y + .5 + anchor * yy)).put((float)(z + .5 + anchor * yz)).put(1).flip();
+		MATRIX.put(xx).put(0).put(xz).put(0).put(yx).put(yy).put(yz).put(0).put(zx).put(zy).put(zz).put(0).put((float)(x + .5 + anchor * yx)).put((float)(y + .5 + anchor * yy)).put((float)(z + .5 + anchor * yz)).put(1).flip();
 	}
 
 	@Override
@@ -91,12 +92,12 @@ public class RenderMultiModel<T extends TileAnySideConsumer> extends TileEntityS
 		EnumFacing front = front(tile);
 		fillMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z);
 		GlStateManager.enableRescaleNormal();
-		if(tile.getVariant() != 0) GL11.glFrontFace(GL11.GL_CW);
+		if(tile.getVariant() == 1) GL11.glFrontFace(GL11.GL_CW);
 
 		for(int i = 0; i < lists.length; i++)
 			if(lists[i] != 0) draw(i, lists[i], tile, x, y, z);
 
-		if(tile.getVariant() != 0) GL11.glFrontFace(GL11.GL_CCW);
+		if(tile.getVariant() == 1) GL11.glFrontFace(GL11.GL_CCW);
 		GlStateManager.disableRescaleNormal();
 	}
 }
