@@ -93,3 +93,4 @@ public abstract class TileAnySideConsumer extends TileMultiPowerConsumer {
 		if(box == null) box = new AxisAlignedBB(pos.add(-5, -5, -5), pos.add(6, 6, 6));
 		return box;
 	}
+}

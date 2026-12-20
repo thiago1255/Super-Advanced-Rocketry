@@ -37,13 +37,14 @@ public class WavefrontObject {
     private static Matcher face_V_VT_VN_Matcher, face_V_VT_Matcher, face_V_VN_Matcher, face_V_Matcher;
     private static Matcher groupObjectMatcher;
 
-    public ArrayList<Vertex> vertices = new ArrayList<>();
-    public ArrayList<Vertex> vertexNormals = new ArrayList<>();
-    public ArrayList<TextureCoordinate> textureCoordinates = new ArrayList<>();
-    public ArrayList<GroupObject> groupObjects = new ArrayList<>();
-    private GroupObject currentGroupObject;
-    private String fileName;
-    
+	public ArrayList<Vertex> vertices = new ArrayList<>();
+	public ArrayList<Vertex> vertexNormals = new ArrayList<>();
+	public ArrayList<TextureCoordinate> textureCoordinates = new ArrayList<>();
+	public ArrayList<GroupObject> groupObjects = new ArrayList<>();
+	private GroupObject currentGroupObject;
+	private boolean hasTriangles, hasQuads;
+	private String fileName;
+
     public WavefrontObject(ResourceLocation resource) throws ModelFormatException
     {
         this.fileName = resource.toString();
@@ -136,6 +137,10 @@ public class WavefrontObject {
             }
 
             groupObjects.add(currentGroupObject);
+
+			if (hasTriangles && hasQuads)
+				triangulate();
+
         }
         catch (IOException e)
         {
@@ -162,6 +167,34 @@ public class WavefrontObject {
             }
         }
     }
+
+	private void triangulate() {
+		for (GroupObject group : groupObjects) {
+			ArrayList<Face> faces = new ArrayList<>(group.faces.size() * 2);
+			for (Face face : group.faces) {
+				if (face.vertices.length == 4) {
+					faces.add(triangle(face, 0, 1, 2));
+					faces.add(triangle(face, 0, 2, 3));
+				} else {
+					faces.add(face);
+				}
+			}
+			group.faces = faces;
+			group.glDrawingMode = GL11.GL_TRIANGLES;
+		}
+	}
+
+	private static Face triangle(Face face, int a, int b, int c) {
+		Face triangle = new Face();
+		triangle.vertices = new Vertex[]{face.vertices[a], face.vertices[b], face.vertices[c]};
+		if (face.textureCoordinates != null) {
+			triangle.textureCoordinates = new TextureCoordinate[]{face.textureCoordinates[a], face.textureCoordinates[b], face.textureCoordinates[c]};
+		}
+		if (face.vertexNormals != null) {
+			triangle.vertexNormals = new Vertex[]{face.vertexNormals[a], face.vertexNormals[b], face.vertexNormals[c]};
+		}
+		return triangle;
+	}
 
     @SideOnly(Side.CLIENT)
     public void renderAll()
@@ -376,28 +409,14 @@ public class WavefrontObject {
             String[] tokens = trimmedLine.split(" ");
             String[] subTokens;
 
-            if (tokens.length == 3)
-            {
-                if (currentGroupObject.glDrawingMode == -1)
-                {
-                    currentGroupObject.glDrawingMode = GL11.GL_TRIANGLES;
-                }
-                else if (currentGroupObject.glDrawingMode != GL11.GL_TRIANGLES)
-                {
-                    throw new ModelFormatException("Error parsing entry ('" + line + "'" + ", line " + lineCount + ") in file '" + fileName + "' - Invalid number of points for face (expected 4, found " + tokens.length + ")");
-                }
-            }
-            else if (tokens.length == 4)
-            {
-                if (currentGroupObject.glDrawingMode == -1)
-                {
-                    currentGroupObject.glDrawingMode = GL11.GL_QUADS;
-                }
-                else if (currentGroupObject.glDrawingMode != GL11.GL_QUADS)
-                {
-                    throw new ModelFormatException("Error parsing entry ('" + line + "'" + ", line " + lineCount + ") in file '" + fileName + "' - Invalid number of points for face (expected 3, found " + tokens.length + ")");
-                }
-            }
+			if (currentGroupObject.glDrawingMode == -1)
+				currentGroupObject.glDrawingMode = tokens.length == 3 ? GL11.GL_TRIANGLES : GL11.GL_QUADS;
+
+			if (tokens.length == 3) {
+				hasTriangles = true;
+			} else {
+				hasQuads = true;
+			}
 
             // f v1/vt1/vn1 v2/vt2/vn2 v3/vt3/vn3 ...
             if (isValidFace_V_VT_VN_Line(line))

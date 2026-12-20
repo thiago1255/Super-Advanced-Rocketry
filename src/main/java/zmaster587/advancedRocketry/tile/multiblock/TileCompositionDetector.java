@@ -31,12 +31,6 @@ public class TileCompositionDetector extends TileDetector {
 			{ A, A, A, A, A },
 			{ A, A, A, A, A }}
 
-		,{	{ A, A, A, A, A },
-			{ A, A, A, A, A },
-			{ A, A, B, A, A },
-			{ A, A, A, A, A },
-			{ A, A, A, A, A }}
-
 		,{	{ A, S, G, S, A },
 			{ S, G, G, G, S },
 			{ G, G, B, G, G },

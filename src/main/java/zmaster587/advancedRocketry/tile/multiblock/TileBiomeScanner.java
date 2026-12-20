@@ -40,11 +40,11 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 			{ A, A, A, A, A },
 			{ A, A, A, A, A }}
 
-		,{	{ N, A, A, A, N },
-			{ A, A, T, A, A },
-			{ A, T, S, T, A },
-			{ A, A, T, A, A },
-			{ N, A, A, A, N }}
+		,{	{ N, L, L, L, N },
+			{ L, L, T, L, L },
+			{ L, T, S, T, L },
+			{ L, L, T, L, L },
+			{ N, L, L, L, N }}
 
 		,{	{ N, N, N, N, N },
 			{ N, N, N, N, N },
@@ -64,7 +64,7 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 	protected Object[][][] getBaseStructure() { return structure; }
 
 	@Override
-	protected boolean isViewBlock(Block block) 
+	protected boolean isViewBlock(Block block) {
 		for(Block motor : LibVulpesBlocks.motors)
 			if(motor == block) return true;
 		return false;
