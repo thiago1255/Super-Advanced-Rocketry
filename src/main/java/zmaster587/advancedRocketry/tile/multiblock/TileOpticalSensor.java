@@ -24,13 +24,7 @@ public class TileOpticalSensor extends TileDetector {
 	protected Block getViewBlock() { return AdvancedRocketryBlocks.blockLens; }
 
 	@Override
-	protected int getInterval() { return 100; }
-
-	@Override
-	protected int getDataAmount() { return 10; }
-
-	@Override
-	protected int getPowerPerTick() { return 20; }
+	protected int getPowerPerTick() { return 32; }
 
 	@Override
 	protected DataType getDataType() { return DataType.DISTANCE; }

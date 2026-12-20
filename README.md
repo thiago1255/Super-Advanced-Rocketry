@@ -4,6 +4,7 @@
 
 Intended to make some features (some already suggested including):
 
+- [ ] Make stuff survival ready
 - [x] Feature removals **BY REQUEST THEY CAN BE RE-ADDED ON ANOTHER BRANCH**:
 	- [x] Remove sattelites, gas & mining mission
 	- [x] Remove microwave generator & terraforming
@@ -19,18 +20,18 @@ Intended to make some features (some already suggested including):
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] CAMERA
 	- [ ] Add use
-- [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
+- [ ] Space Station central controller (make station id chips, chunkloading (?), unify control, etc)
 - [ ] Add multiblocks on space stations to replace sattelites
 	- [ ] ore radar (need link on ore scanner orbiting body)
-	- [ ] distance data
-	- [ ] composition data
-	- [ ] mass data
+	- [x] distance data
+	- [x] composition data
+	- [x] mass data
 - [ ] Add a way to capture meteors on space stations instead of mining missions
 - [ ] Gas collection probe on space station
 - [ ] Antennas to exchange data
 	- [ ] Same mutiblock, with some cosmetical skins to choose
 	- [ ] Be required to connect rocket monitoring thing
-	- [ ] Transfer (data || camera) && redstone (all channels for mods that add them ?)
+	- [ ] Transfer data || camera || redstone (all channels for mods that add them ?)
 - [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
@@ -39,7 +40,8 @@ Intended to make some features (some already suggested including):
 - [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
 - [ ] Add fuel engines required to travel with space station alongside with warp thing
-- [ ] Add multiblocks computers/data stuff
+- [ ] Add tape storage units for data
+- [ ] Add linkers central (rack to centralize machines control)
 - [ ] StarWars stile screens with information about warp, air, etc
 	- [ ] Giant version
 	- [ ] 3x3 version

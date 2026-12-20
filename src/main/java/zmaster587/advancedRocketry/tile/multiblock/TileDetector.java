@@ -17,8 +17,6 @@ public abstract class TileDetector extends TileAnySideConsumer {
 	private TileDataBus bus;
 	private boolean active;
 
-	protected abstract int getInterval();
-	protected abstract int getDataAmount();
 	protected abstract DataType getDataType();
 	protected abstract int getPowerPerTick();
 	protected abstract Block getViewBlock();
@@ -58,7 +56,7 @@ public abstract class TileDetector extends TileAnySideConsumer {
 		boolean now = doProduce();
 		if(now != active) setActive(now);
 		if(!now || bus == null) return;
-		if(bus.getDataObject().addData(getDataAmount(), getDataType(), true) > 0) bus.markDirty();
+		if(bus.getDataObject().addData(1, getDataType(), true) > 0) bus.markDirty();
 	}
 
 	private void setActive(boolean value) {
@@ -83,7 +81,7 @@ public abstract class TileDetector extends TileAnySideConsumer {
 	protected boolean completeStructure(IBlockState state) {
 		powerPerTick = getPowerPerTick();
 		boolean complete = super.completeStructure(state);
-		completionTime = Math.max(1, getInterval());
+		completionTime = 200;
 		currentTime = 0;
 		return complete;
 	}
