@@ -35,6 +35,8 @@ public class RenderMultiModel<T extends TileAnySideConsumer> extends TileEntityS
 		return RotatableBlock.getFront(tile.getWorld().getBlockState(tile.getPos()));
 	}
 
+	protected EnumFacing front(T tile, int part) { return front(tile); }
+
 	protected void drawList(int list) {
 		GlStateManager.pushMatrix();
 		GlStateManager.multMatrix(MATRIX);
@@ -89,13 +91,15 @@ public class RenderMultiModel<T extends TileAnySideConsumer> extends TileEntityS
 				lists[i] = compile(i);
 		}
 
-		EnumFacing front = front(tile);
-		fillMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z);
 		GlStateManager.enableRescaleNormal();
 		if(tile.getVariant() == 1) GL11.glFrontFace(GL11.GL_CW);
 
-		for(int i = 0; i < lists.length; i++)
-			if(lists[i] != 0) draw(i, lists[i], tile, x, y, z);
+		for(int i = 0; i < lists.length; i++) {
+			if(lists[i] == 0) continue;
+			EnumFacing front = front(tile, i);
+			fillMatrix(tile.getVariant(), front.getFrontOffsetX(), front.getFrontOffsetZ(), x, y, z);
+			draw(i, lists[i], tile, x, y, z);
+		}
 
 		if(tile.getVariant() == 1) GL11.glFrontFace(GL11.GL_CCW);
 		GlStateManager.disableRescaleNormal();

@@ -41,11 +41,8 @@ public abstract class TileDetector extends TileAnySideConsumer {
 
 	protected boolean stationCondition() {
 		ISpaceObject station = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
-		if(station == null) return false;
-		int vy = getViewDirection().getFrontOffsetY();
-		if(station.getDeltaRotation(vy == 0 ? EnumFacing.UP : EnumFacing.EAST) == 0) return false;
-		double e = Math.toRadians(station.getRotation(EnumFacing.EAST) * 360);
-		return (1 - Math.abs(vy)) * Math.abs(Math.sin(e)) - vy * Math.cos(e) < VIEW_COS;
+		if(station == null || station.getDeltaRotation(EnumFacing.UP) == 0) return false;
+		return Math.abs(Math.cos(Math.toRadians(station.getRotation(EnumFacing.EAST) * 360))) > VIEW_COS;
 	}
 
 	protected boolean doProduce() {
