@@ -56,7 +56,7 @@ Intended to make some features (some already suggested including):
 	- [x] Option to disable bedrock generation on top of nether
 	- [ ] Pre-rocket vehicle assembler using altitude controler with water (capsule ?)
 	- [ ] A "portal" that requires contact with bedrock
-	- [ ] Option to disable nether portal
+	- [x] Option to disable nether portal
 - [ ] Docking on space stations
 
 ### Original [README](./README_old.md).

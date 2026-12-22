@@ -32,6 +32,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBloc
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.event.terraingen.OreGenEvent;
 import net.minecraftforge.event.world.BlockEvent.PlaceEvent;
+import net.minecraftforge.event.world.BlockEvent.PortalSpawnEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.eventhandler.Event.Result;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -76,6 +77,12 @@ public class PlanetEventHandler {
 	public static long time = 0;
 	private static long endTime, duration;
 	private static List<TransitionEntity> transitionMap = new LinkedList<>();
+
+	@SubscribeEvent
+	public void onPortalSpawn(PortalSpawnEvent event) {
+		if (ARConfiguration.getCurrentConfig().disableNetherPortal)
+			event.setCanceled(true);
+	}
 
 	public static void addDelayedTransition(TransitionEntity entity) {
 		transitionMap.add(entity);
