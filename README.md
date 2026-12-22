@@ -15,8 +15,8 @@ Intended to make some features (some already suggested including):
 - Some recipe changes, fixes, changes, art, etc
 - [ ] Biome scanner rework
 	- [x] Make it omnidirectional
-	- [ ] Map biomes (need camera ?)
-	- [ ] Require energy
+	- [ ] Map biomes (requires planet management computer)
+	- [x] Require energy
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] CAMERA
 	- [ ] Add use
@@ -42,6 +42,7 @@ Intended to make some features (some already suggested including):
 - [ ] Add fuel engines required to travel with space station alongside with warp thing
 - [ ] Add tape storage units for data
 - [ ] Add linkers central (rack to centralize machines control)
+- [ ] Add Planet management computer
 - [ ] StarWars stile screens with information about warp, air, etc
 	- [ ] Giant version
 	- [ ] 3x3 version
@@ -52,6 +53,7 @@ Intended to make some features (some already suggested including):
 	- [ ] Option to disable stronghold generation and portal function
 - [ ] Option to integrate NETHER on underground of earth
 	- [ ] Add api to allow travel to dimensions on underground
+	- [x] Option to disable bedrock generation on top of nether
 	- [ ] Pre-rocket vehicle assembler using altitude controler with water (capsule ?)
 	- [ ] A "portal" that requires contact with bedrock
 	- [ ] Option to disable nether portal

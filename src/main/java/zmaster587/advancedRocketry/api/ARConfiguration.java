@@ -537,6 +537,7 @@ public class ARConfiguration {
 		geodeOres = config.get(WORLDGEN, "geodeOres", new String[] {"oreIron", "oreGold", "oreCopper", "oreTin", "oreRedstone"}, "List of oredictionary names of ores allowed to spawn in geodes").getStringList();
 		//Other structures
 		arConfig.generateCraters = config.get(WORLDGEN, "generateCraters", true, "If true then low pressure planets will have meteor craters.  Note: setting this option to false overrides 'generageCraters' in the planetDefs.xml").getBoolean();
+		arConfig.removeNetherRoofBedrock = config.get(WORLDGEN, "removeNetherRoofBedrock", true, "If true, bedrock is not generated at the top of the Nether (the bottom bedrock is kept). Only affects newly generated chunks").getBoolean();
 		arConfig.generateVolcanos = config.get(WORLDGEN, "generateVolcanos", true, "If true then very hot planets planets will volcanos.  Note: setting this option to false overrides 'generateVolcanos' in the planetDefs.xml").getBoolean();
 		arConfig.generateVanillaStructures = config.getBoolean("generateVanillaStructures", WORLDGEN, false, "Enable to allow structures like villages and mineshafts to generate on planets with a breathable atmosphere.  Note, setting this to false will override 'generateStructures' in the planetDefs.xml");
 
@@ -847,6 +848,9 @@ public class ARConfiguration {
 
 	@ConfigProperty
 	public boolean enableOxygen = true;
+
+	@ConfigProperty
+	public boolean removeNetherRoofBedrock = true;
 
 	@ConfigProperty
 	public boolean launchingDestroysBlocks;

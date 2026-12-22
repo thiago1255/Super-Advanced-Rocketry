@@ -98,6 +98,7 @@ import zmaster587.advancedRocketry.tile.station.*;
 import zmaster587.advancedRocketry.util.*;
 import zmaster587.advancedRocketry.world.biome.*;
 import zmaster587.advancedRocketry.world.decoration.MapGenLander;
+import zmaster587.advancedRocketry.world.decoration.MapGenNetherRoof;
 import zmaster587.advancedRocketry.world.ore.OreGenerator;
 import zmaster587.advancedRocketry.world.provider.WorldProviderPlanet;
 import zmaster587.advancedRocketry.world.type.WorldTypePlanetGen;
@@ -986,6 +987,7 @@ public class AdvancedRocketry {
 		MinecraftForge.EVENT_BUS.register(inputSync);
 
 		MinecraftForge.EVENT_BUS.register(new MapGenLander());
+		MinecraftForge.TERRAIN_GEN_BUS.register(MapGenNetherRoof.class);
 		AdvancedRocketryAPI.gravityManager = new GravityHandler();
 
 		// Compat stuff
