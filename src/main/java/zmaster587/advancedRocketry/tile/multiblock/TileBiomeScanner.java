@@ -140,7 +140,7 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 	private boolean pointsAtPlanet(ISpaceObject station) {
 		double up = Math.toRadians(station.getRotation(EnumFacing.UP) * 360), east = Math.toRadians(station.getRotation(EnumFacing.EAST) * 360), side = Math.sin(east);
 		EnumFacing dir = getViewDirection();
-		return -side * Math.cos(up) * dir.getFrontOffsetX() - Math.cos(east) * dir.getFrontOffsetY() + side * Math.sin(up) * dir.getFrontOffsetZ() >= VIEW_COS;
+		return -side * Math.sin(up) * dir.getFrontOffsetX() - Math.cos(east) * dir.getFrontOffsetY() - side * Math.cos(up) * dir.getFrontOffsetZ() >= VIEW_COS;
 	}
 
 	@Override
