@@ -988,6 +988,7 @@ public class AdvancedRocketry {
 
 		MinecraftForge.EVENT_BUS.register(new MapGenLander());
 		MinecraftForge.TERRAIN_GEN_BUS.register(MapGenNetherRoof.class);
+		MinecraftForge.EVENT_BUS.register(MapGenNetherRoof.class);
 		AdvancedRocketryAPI.gravityManager = new GravityHandler();
 
 		// Compat stuff
