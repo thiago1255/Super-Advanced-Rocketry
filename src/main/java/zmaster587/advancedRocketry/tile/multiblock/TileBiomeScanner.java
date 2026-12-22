@@ -13,6 +13,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeManager.BiomeEntry;
 import zmaster587.advancedRocketry.AdvancedRocketry;
+import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.AdvancedRocketryBlocks;
 import zmaster587.advancedRocketry.api.stations.ISpaceObject;
 import zmaster587.advancedRocketry.dimension.DimensionManager;
@@ -72,6 +73,7 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 
 	private static final double VIEW_COS = Math.cos(Math.toRadians(36));
 	private NBTTagCompound scans = new NBTTagCompound();
+	private static int registrySize;
 	private int tier = 1;
 
 	@Override
@@ -117,12 +119,21 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 
 	private int discovered(DimensionProperties properties) { return scans.getInteger(String.valueOf(properties.getId())); }
 
+	private int total(DimensionProperties properties) {
+		if(properties.isGasGiant() || properties.isStar()) return 0;
+		if(properties.getId() != 0) return properties.getBiomes().size();
+		if(registrySize == 0)
+			for(Biome biome : Biome.REGISTRY)
+				if(biome != null) registrySize++;
+		return registrySize;
+	}
+
 	public boolean allDiscovered() {
 		ISpaceObject station = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
 		if(station == null || station.getOrbitingPlanetId() == SpaceObjectManager.WARPDIMID) return false;
 		DimensionProperties properties = DimensionManager.getInstance().getDimensionProperties(station.getOrbitingPlanetId());
 		if(properties == null) return false;
-		int total = biomes(properties).size();
+		int total = total(properties);
 		return total > 0 && discovered(properties) >= total;
 	}
 
@@ -135,15 +146,15 @@ public class TileBiomeScanner extends TileAnySideConsumer {
 	@Override
 	public void update() {
 		super.update();
-		if(world.isRemote || !isComplete()) return;
+		if(world.isRemote || !isComplete() || world.provider.getDimension() != ARConfiguration.getCurrentConfig().spaceDimId) return;
 		int max = batteries.getMaxEnergyStored();
 		if(max <= 0 || batteries.getUniversalEnergyStored() < max) return;
 		ISpaceObject station = SpaceObjectManager.getSpaceManager().getSpaceStationFromBlockCoords(pos);
 		if(station == null || station.getOrbitingPlanetId() == SpaceObjectManager.WARPDIMID) return;
 		DimensionProperties properties = DimensionManager.getInstance().getDimensionProperties(station.getOrbitingPlanetId());
-		if(properties == null || !pointsAtPlanet(station) || !clearView()) return;
-		int total = biomes(properties).size(), found = discovered(properties);
-		if(found >= total) return;
+		if(properties == null) return;
+		int total = total(properties), found = discovered(properties);
+		if(found >= total || !pointsAtPlanet(station) || !clearView()) return;
 		batteries.extractEnergy(max, false);
 		scans.setInteger(String.valueOf(properties.getId()), Math.min(total, found + tier));
 		markDirty();
