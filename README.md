@@ -38,7 +38,6 @@ Intended to make some features (some already suggested including):
 - [ ] Requires a certain antenna to track rocket
 - [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
-- [ ] Add fuel engines required to travel with space station alongside with warp thing
 - [ ] Add tape storage units for data
 - [ ] Add linkers central (rack to centralize machines control)
 - [ ] Add cluster rack
@@ -48,18 +47,22 @@ Intended to make some features (some already suggested including):
 	- [ ] Mode 2: 10000 of each data to write a planet into a chip, or fill the asteroid chip to put on observatory
 - [ ] Space Station central controller
 	- [ ] Chunkloading
-	- [ ] Required to link warp and (2) engines
+	- [ ] Required to link planet selector, warp and (2) engines
 	- [ ] Requires 10 data to basic movement, 100 to warp
 	- [ ] Required to control orientation
-	- [ ] Writes station chip
+- [ ] Station travel rework
+	- [ ] Remove warp controler and basic planet selector
+	- [ ] Make the holografic planet selector a multiblock, also the place to put planet/asteroid/station chips (including copy them)
+	- [ ] Add fuel engines required to travel with space station alongside with warp thing
+	- [ ] Warp core can optionally receive a "Warp tower" below, where artifacts can be placed
+	- [ ] Dragon egg as artifact to give some effect (speed up warp ?)
 - [ ] Remove station gravity (make players use local gravity controlers)
 - [ ] StarWars stile screens with information about warp, air, etc
 	- [ ] Giant version
 	- [ ] 3x3 version
 	- [ ] In-game guide
 - [ ] Option to use blackholes to go to THE END
-	- [ ] Possibly simply use ender eye on warp core near blackhole (?)
-	- [ ] Dragon egg required to exit (?)
+	- [ ] Consumes ender eye on warp tower when near black hole
 	- [ ] Option to disable stronghold generation and portal function
 - [ ] Option to integrate NETHER on underground of earth
 	- [ ] Add api to allow travel to dimensions on underground
@@ -69,6 +72,6 @@ Intended to make some features (some already suggested including):
 	- [x] Option to disable nether portal
 - [ ] Docking on space stations
 - [ ] Horizontal rockets (rotate on space stations if wanted)
-- [ ] Option to add dificulties/features while warping (endermites, thunderstorm, etc)
+- [ ] Option to add the dificulties mode while warping (endermites, thunderstorm, etc)
 
 ### Original [README](./README_old.md).
