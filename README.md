@@ -15,12 +15,11 @@ Intended to make some features (some already suggested including):
 - Some recipe changes, fixes, changes, art, etc
 - [ ] Biome scanner rework
 	- [x] Make it omnidirectional
-	- [ ] Map biomes (requires planet management computer)
+	- [ ] Map biomes (requires ADP)
 	- [x] Require energy
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] CAMERA
 	- [ ] Add use
-- [ ] Space Station central controller (make station id chips, chunkloading (?), unify control, etc)
 - [ ] Add multiblocks on space stations to replace sattelites
 	- [ ] ore radar (need link on ore scanner orbiting body)
 	- [x] distance data
@@ -32,17 +31,28 @@ Intended to make some features (some already suggested including):
 	- [ ] Same mutiblock, with some cosmetical skins to choose
 	- [ ] Be required to connect rocket monitoring thing
 	- [ ] Transfer data || camera || redstone (all channels for mods that add them ?)
-- [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
-- [ ] Option to require rocket to have energy (fueled with fueling station)
+- [ ] Option to require rocket to have energy using the ports (fueled with fueling station)
 - [x] Option to make warp core require 4 energy ports (in case energy use > 0 per jump)
+- [ ] Requires a certain antenna to track rocket
 - [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
 - [ ] Add fuel engines required to travel with space station alongside with warp thing
 - [ ] Add tape storage units for data
 - [ ] Add linkers central (rack to centralize machines control)
-- [ ] Add Planet management computer
+- [ ] Add cluster rack
+- [ ] Rework Astrobody Data Processor
+	- [ ] Operates in 2 modes, if the right rack is either a linker central or 3 tape storage
+	- [ ] Mode 1: used to work with radar and biome detector (possibly camera as well)
+	- [ ] Mode 2: 10000 of each data to write a planet into a chip, or fill the asteroid chip to put on observatory
+- [ ] Space Station central controller
+	- [ ] Chunkloading
+	- [ ] Required to link warp and (2) engines
+	- [ ] Requires 10 data to basic movement, 100 to warp
+	- [ ] Required to control orientation
+	- [ ] Writes station chip
+- [ ] Remove station gravity (make players use local gravity controlers)
 - [ ] StarWars stile screens with information about warp, air, etc
 	- [ ] Giant version
 	- [ ] 3x3 version
@@ -58,5 +68,7 @@ Intended to make some features (some already suggested including):
 	- [ ] A "portal" that requires contact with bedrock
 	- [x] Option to disable nether portal
 - [ ] Docking on space stations
+- [ ] Horizontal rockets (rotate on space stations if wanted)
+- [ ] Option to add dificulties/features while warping (endermites, thunderstorm, etc)
 
 ### Original [README](./README_old.md).
