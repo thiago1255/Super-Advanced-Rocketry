@@ -3,8 +3,10 @@ package zmaster587.advancedRocketry.stations;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityEndermite;
-import net.minecraft.init.Blocks;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.network.play.server.SPacketSpawnGlobalEntity;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
@@ -37,10 +39,11 @@ public class WarpDifficulty {
 				chosen = chunk;
 		if(chosen == null) return;
 		for(int i = 0; i < 8; i++) {
-			BlockPos pos = world.getHeight(new BlockPos((chosen.x << 4) + world.rand.nextInt(16), 0, (chosen.z << 4) + world.rand.nextInt(16)));
+			BlockPos pos = world.getTopSolidOrLiquidBlock(new BlockPos((chosen.x << 4) + world.rand.nextInt(16), 0, (chosen.z << 4) + world.rand.nextInt(16)));
 			if(pos.getY() <= 0) continue;
 			EntityLightningBolt bolt = new EntityLightningBolt(world, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, true);
-			world.addWeatherEffect(bolt);
+			world.getMinecraftServer().getPlayerList().sendToAllNearExcept(null, bolt.posX, bolt.posY, bolt.posZ, 512, world.provider.getDimension(), new SPacketSpawnGlobalEntity(bolt));
+			world.playSound(null, pos, SoundEvents.ENTITY_LIGHTNING_THUNDER, SoundCategory.WEATHER, 8, 0.8F + world.rand.nextFloat() * 0.2F);
 			for(Entity entity : world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(pos).grow(2)))
 				if(entity.posY + entity.height >= world.getTopSolidOrLiquidBlock(new BlockPos(entity)).getY() && !ForgeEventFactory.onEntityStruckByLightning(entity, bolt))
 					entity.onStruckByLightning(bolt);

@@ -303,7 +303,7 @@ public class SpaceObjectManager implements ISpaceObjectManager {
 		//If no dim undergoing transition then nextTransitionTick = -1
 		if((nextStationTransitionTick != -1 && worldTime >= nextStationTransitionTick && spaceStationOrbitMap.get(WARPDIMID) != null) || (nextStationTransitionTick == -1 && spaceStationOrbitMap.get(WARPDIMID) != null && !spaceStationOrbitMap.get(WARPDIMID).isEmpty())) {
 			long newNextTransitionTick = -1;
-			for(ISpaceObject spaceObject : spaceStationOrbitMap.get(WARPDIMID)) {
+			for(ISpaceObject spaceObject : new ArrayList<>(spaceStationOrbitMap.get(WARPDIMID))) {
 				if(spaceObject.getTransitionTime() <= AdvancedRocketry.proxy.getWorldTimeUniversal(0)) {
 					moveStationToBody(spaceObject, spaceObject.getDestOrbitingBody());
 					spaceStationOrbitMap.get(WARPDIMID).remove(spaceObject);
@@ -407,9 +407,10 @@ public class SpaceObjectManager implements ISpaceObjectManager {
 
 
 		((DimensionProperties)station.getProperties()).setAtmosphereDensityDirect(0);
-		nextStationTransitionTick = (int)(ARConfiguration.getCurrentConfig().travelTimeMultiplier*timeDelta) + AdvancedRocketry.proxy.getWorldTimeUniversal(0);
-		station.beginTransition(nextStationTransitionTick);
-		
+		long arrivalTick = (int)(ARConfiguration.getCurrentConfig().travelTimeMultiplier*timeDelta) + AdvancedRocketry.proxy.getWorldTimeUniversal(0);
+		if(nextStationTransitionTick == -1 || arrivalTick < nextStationTransitionTick)
+			nextStationTransitionTick = arrivalTick;
+		station.beginTransition(arrivalTick);
 	}
 
 	public void writeToNBT(NBTTagCompound nbt) {
