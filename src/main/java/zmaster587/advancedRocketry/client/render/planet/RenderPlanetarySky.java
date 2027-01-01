@@ -447,7 +447,7 @@ public class RenderPlanetarySky extends IRenderHandler {
 			if(isWarp) {
 				for(int i = -3; i < 5; i++) {
 					GL11.glPushMatrix();
-					double magnitude = i*-100 + (((System.currentTimeMillis()) + 50) % 2000)/20f;
+					double magnitude = i*-100 + ((System.currentTimeMillis()*(ARConfiguration.getCurrentConfig().difficultyWarp ? 2 : 1) + 50) % 2000)/20f;
 					GL11.glTranslated(-travelDirection.getFrontOffsetZ()*magnitude, 0, travelDirection.getFrontOffsetX()*magnitude);
 					GL11.glCallList(this.starGLCallList);
 					GL11.glPopMatrix();

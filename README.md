@@ -17,7 +17,7 @@ Intended to make some features (some already suggested including):
 	- [x] Make it omnidirectional
 	- [ ] Map biomes (requires ADP)
 	- [x] Require energy
-- [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
+- [ ] Location chip to replace sattelite id chip, can be used to write biomes on it
 - [ ] CAMERA
 	- [ ] Add use
 - [ ] Add multiblocks on space stations to replace sattelites
@@ -39,12 +39,12 @@ Intended to make some features (some already suggested including):
 - [ ] Rework air system
 - [ ] Add propulsors required to rotate/move space station
 - [ ] Add tape storage units for data
-- [ ] Add linkers central (rack to centralize machines control)
+- [ ] Add linkers central (rack to centralize machines control, allow "name" them for some uses)
 - [ ] Add cluster rack
 - [ ] Rework Astrobody Data Processor
 	- [ ] Operates in 2 modes, if the right rack is either a linker central or 3 tape storage
 	- [ ] Mode 1: used to work with radar and biome detector (possibly camera as well)
-	- [ ] Mode 2: 10000 of each data to write a planet into a chip, or fill the asteroid chip to put on observatory
+	- [ ] Mode 2: 10000 of each data to write a planet into a chip, or fill the asteroid chip with less data, both to be put on observatory for completion
 - [ ] Space Station central controller
 	- [ ] Chunkloading
 	- [ ] Required to link planet selector, warp and (2) engines
@@ -52,26 +52,31 @@ Intended to make some features (some already suggested including):
 	- [ ] Required to control orientation
 - [ ] Station travel rework
 	- [ ] Remove warp controler and basic planet selector
-	- [ ] Make the holografic planet selector a multiblock, also the place to put planet/asteroid/station chips (including copy them)
+	- [ ] Make the holografic planet selector a multiblock, also the place to put mandatory planet/asteroid/station chips (including copy them)
 	- [ ] Add fuel engines required to travel with space station alongside with warp thing
 	- [ ] Warp core can optionally receive a "Warp tower" below, where artifacts can be placed
 	- [ ] Dragon egg as artifact to give some effect (speed up warp ?)
 - [ ] Remove station gravity (make players use local gravity controlers)
-- [ ] StarWars stile screens with information about warp, air, etc
-	- [ ] Giant version
-	- [ ] 3x3 version
-	- [ ] In-game guide
+- [ ] StarWars stile screens, use varies with block placed on part of structure
+	- [ ] Giant version (6x4)
+	- [ ] 3x3 version (3x2)
+	- [ ] In-game guide (bookshelf)
+	- [ ] Altitude control
+	- [ ] Rotation control
+	- [ ] Machines details (simple structure block, requires a rack externally)
+	- [ ] Warp details (adv structure block)
 - [ ] Option to use blackholes to go to THE END
 	- [ ] Consumes ender eye on warp tower when near black hole
 	- [ ] Option to disable stronghold generation and portal function
 - [ ] Option to integrate NETHER on underground of earth
 	- [ ] Add api to allow travel to dimensions on underground
 	- [x] Option to disable bedrock generation on top of nether
-	- [ ] Pre-rocket vehicle assembler using altitude controler with water (capsule ?)
+	- [ ] Pre-rocket vehicle assembler using altitude controler engine with water (capsule ?)
 	- [ ] A "portal" that requires contact with bedrock
 	- [x] Option to disable nether portal
 - [ ] Docking on space stations
 - [ ] Horizontal rockets (rotate on space stations if wanted)
-- [ ] Option to add the dificulties mode while warping (endermites, thunderstorm, etc)
+- [x] Option to enable the dificulties mode while warping: endermites, thunderstorm, faster stars (what more ?)
+- [ ] Alternate (and more expansive) shield projector, or config, that allow entities but blocks air
 
 ### Original [README](./README_old.md).

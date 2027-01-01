@@ -293,7 +293,11 @@ public class SpaceObjectManager implements ISpaceObjectManager {
 	public void onServerTick(TickEvent.ServerTickEvent event) {
 		if(DimensionManager.getWorld(ARConfiguration.getCurrentConfig().spaceDimId) == null)
 			return;
-		
+
+		//ServerTickEvent fires twice per tick
+		if(event.phase == TickEvent.Phase.END && ARConfiguration.getCurrentConfig().difficultyWarp && spaceStationOrbitMap.get(WARPDIMID) != null)
+			WarpDifficulty.tick(DimensionManager.getWorld(ARConfiguration.getCurrentConfig().spaceDimId), spaceStationOrbitMap.get(WARPDIMID));
+
 		long worldTime = DimensionManager.getWorld(ARConfiguration.getCurrentConfig().spaceDimId).getTotalWorldTime();
 		//Assuming server
 		//If no dim undergoing transition then nextTransitionTick = -1

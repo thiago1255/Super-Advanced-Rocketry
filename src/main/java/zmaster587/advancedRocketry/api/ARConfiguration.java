@@ -449,6 +449,7 @@ public class ARConfiguration {
 		arConfig.fuelPointsPerDilithium = config.get(STATION, "pointsPerDilithium", 500, "How many units of fuel should each Dilithium Crystal give to warp ships", 1, 1000).getInt();
 		arConfig.travelTimeMultiplier = (float)config.get(STATION, "warpTravelTime", 1f, "Multiplier for warp travel time").getDouble();
 		arConfig.warpCoreEnergyUse = config.get(STATION, "warpCoreEnergyUse", 400000, "Amount of energy that the warp core uses per jump. 0 disables the use, each energy plug supports 100000, so the limit is four times that.", 0, 400000).getInt();
+		arConfig.difficultyWarp = config.get(STATION, "difficultyWarp", true, "Warp travel is dangerous: endermites spawns near the warp core and lightning happens over the station, decorative: stars are faster").getBoolean();
 
 		//Gases
 		harvestableGasses = config.getStringList("harvestableGasses", MISSION, new String[] {}, "list of fluid names that can be harvested as Gas from any gas giant");
@@ -959,6 +960,9 @@ public class ARConfiguration {
 
 	@ConfigProperty(needsSync=true)
 	public int warpCoreEnergyUse;
+
+	@ConfigProperty(needsSync=true)
+	public boolean difficultyWarp;
 
 	@ConfigProperty
 	public int maxBiomesPerPlanet;
